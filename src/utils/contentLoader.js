@@ -450,7 +450,7 @@ export function getAllPortfolio() {
         formattedDate: safeFormatDate(frontmatter.date, '2026'),
         category: frontmatter.category || 'Venture & Tech',
         summary: frontmatter.summary || frontmatter.excerpt || (content ? content.slice(0, 140) + '...' : ''),
-        coverImage: frontmatter.coverImage || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+        coverImage: resolveMediaUrl(frontmatter.coverImage || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80'),
         technologies: Array.isArray(frontmatter.technologies) ? frontmatter.technologies : (frontmatter.technologies ? [frontmatter.technologies] : ['React', 'AI', 'Analytics']),
         stats: frontmatter.stats || { metric: 'Impact', value: 'High' },
         demoUrl: frontmatter.demoUrl || '#',

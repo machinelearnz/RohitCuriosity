@@ -88,7 +88,27 @@ function MarkdownImage({ src, alt, onZoom }) {
 // Initialize Mermaid config
 mermaid.initialize({
   startOnLoad: false,
-  theme: 'dark',
+  theme: 'base',
+  themeVariables: {
+    darkMode: true,
+    background: '#0F172A',
+    primaryColor: '#111C2E',
+    primaryTextColor: '#F8FAFC',
+    primaryBorderColor: '#38BDF8',
+    lineColor: '#38BDF8',
+    secondaryColor: '#1E293B',
+    tertiaryColor: '#0F172A',
+    fontFamily: 'Plus Jakarta Sans, sans-serif',
+    fontSize: '14px'
+  },
+  flowchart: {
+    htmlLabels: false,
+    useMaxWidth: true,
+    nodeSpacing: 45,
+    rankSpacing: 50,
+    padding: 18,
+    curve: 'basis'
+  },
   securityLevel: 'loose',
   fontFamily: 'Plus Jakarta Sans, sans-serif'
 });
@@ -136,7 +156,7 @@ function MermaidDiagram({ chart }) {
   return (
     <div 
       ref={containerRef} 
-      className="my-6 p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 flex justify-center items-center overflow-x-auto shadow-lg"
+      className="my-6 p-6 sm:p-8 rounded-2xl bg-slate-900/90 border border-slate-700/80 flex justify-center items-center overflow-x-auto shadow-lg [&>svg]:max-w-full [&>svg]:h-auto"
       dangerouslySetInnerHTML={{ __html: svgCode }}
     />
   );
