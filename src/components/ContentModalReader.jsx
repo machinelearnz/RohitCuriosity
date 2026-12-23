@@ -655,6 +655,33 @@ ${canonicalUrl}`;
             <ZohoIntradayViewer isDark={isDark} />
           )}
 
+          {/* Embedded Interactive HTML Concept Viewer */}
+          {item.conceptHtml && (
+            <div className="my-6 rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden shadow-xl">
+              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-slate-800 bg-slate-900/90">
+                <div className="flex items-center gap-2 text-xs font-semibold text-slate-200">
+                  <Globe className="w-4 h-4 text-brand-400" />
+                  <span>Interactive Concept Prototype</span>
+                </div>
+                <a
+                  href={item.conceptHtml}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-400 hover:text-brand-300 transition-colors"
+                >
+                  <span>Open in new tab</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+              <iframe
+                src={item.conceptHtml}
+                title={`${item.title} Interactive Concept`}
+                className="w-full h-[760px] border-0 bg-[#05070b]"
+                loading="lazy"
+              />
+            </div>
+          )}
+
           {/* Markdown Body Content Rendered with Rich Media Engines */}
           <div ref={markdownRef} className="markdown-content">
             <ReactMarkdown

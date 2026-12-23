@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curiosity Treasury · TARF Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nav:#15233b; --nav2:#1e3352; --navtxt:#d7dee8; --act:#5fd37a;
+  --bg:#f3f3f1; --card:#fff; --line:#d9dde3; --ro:#eceeef; --txt:#1f2933; --mut:#667085;
+  --blue:#1a9bf0; --blue2:#1487d6; --green:#3cc35a; --gold:#a8741a;
+  --red:#d64545; --amber:#c98a00; --ok:#2e8b57;
+  --tS:#2e8b57; --tC:#2f6fdb; --tD:#c98a00; --t3:#7a4fc9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--txt);background:var(--bg);font-size:14px}
+.app{display:flex;min-height:100vh}
+/* sidebar */
+aside{width:250px;background:var(--nav);color:var(--navtxt);flex-shrink:0;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid #24375a}
+.brand .hb{width:20px;height:14px;border-top:2px solid #fff;border-bottom:2px solid #fff;position:relative}
+.brand .hb:after{content:"";position:absolute;left:0;right:0;top:4px;border-top:2px solid #fff}
+.logo{font-weight:800;font-size:17px;color:#e2b04a;letter-spacing:-.2px}
+.logo b{color:#d39a2c}
+.navgrp{padding:14px 18px 6px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#8ea0bb}
+.navi{display:flex;align-items:center;gap:10px;padding:11px 18px;cursor:pointer;font-weight:600;font-size:13px;border-left:3px solid transparent}
+.navi:hover{background:var(--nav2)}
+.navi.on{background:var(--nav2);border-left-color:var(--act);color:var(--act)}
+.navi .ic{width:22px;height:22px;border-radius:5px;background:#2b4166;display:grid;place-items:center;font-size:11px;color:#cfe0f5;flex-shrink:0}
+.navi.on .ic{background:#24553a;color:#bff0cc}
+.navi small{display:block;font-weight:400;font-size:11px;color:#8ea0bb}
+/* topbar */
+main{flex:1;min-width:0}
+.top{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:10px 24px;position:sticky;top:0;z-index:5}
+.top .logo2{font-weight:800;font-size:22px;color:var(--gold);white-space:nowrap}
+.search{flex:0 1 420px;border:1px solid var(--line);border-radius:20px;padding:7px 16px;color:var(--mut);font-weight:600}
+.top .sp{flex:1}
+.user{text-align:right;font-size:12px;color:var(--mut)}
+.user b{display:block;color:var(--txt);font-size:13px}
+.mb{font-weight:800;color:#1aa3ff;font-size:12px}
+.fitbar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+/* page */
+.page{display:none;padding:18px 26px 40px}
+.page.on{display:block}
+h1{font-weight:400;font-size:27px;margin:0}
+.crumb{color:#333;margin:4px 0 14px;font-size:14px}
+.status{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin-bottom:14px;font-size:13px}
+.status .k{color:var(--mut)}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-weight:700;font-size:12px}
+.p-draft{background:#eef1f5;color:#475467}.p-saved{background:#e6f0ff;color:#2f6fdb}.p-live{background:#e3f6e8;color:#1f7a3d}
+.p-ko{background:#fdecec;color:var(--red)}.p-mat{background:#f2ecfb;color:#6b42b8}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:330px 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h3{margin:0 0 12px;font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h4{margin:14px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f label{font-size:12.5px;color:#475467}
+.f label i{color:var(--red);font-style:normal}
+.f input,.f select{border:1px solid #cfd5dd;border-radius:6px;padding:8px 10px;font-size:14px;font-family:inherit;background:#fff;width:100%}
+.f input[readonly],.f select[disabled]{background:var(--ro);color:#344054}
+.f .hint{font-size:11.5px;color:var(--mut)}
+.f .warn{font-size:11.5px;color:var(--amber);font-weight:600}
+.f .err{font-size:11.5px;color:var(--red);font-weight:600}
+.num{text-align:right}
+.toggle{display:flex;border-radius:8px;overflow:hidden;border:1px solid #cfd5dd}
+.toggle button{flex:1;border:0;padding:14px;font-weight:800;font-size:14px;background:#e5e7ea;color:#333;cursor:pointer}
+.toggle button.on{background:linear-gradient(#56d872,#2fae4b);color:#08310f}
+.big{border:1px solid #cfd5dd;border-radius:8px;padding:10px 12px}
+.big label{font-size:12.5px;color:#475467}
+.big .row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px}
+.big input{border:0;font-size:20px;text-align:right;width:100%;font-family:inherit;padding:0}
+.big span{font-size:20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:14px}
+.btn{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer;font-family:inherit}
+.btn:hover{background:rgba(33,150,243,.14)}
+.btn.pri{background:var(--blue);color:#fff;box-shadow:0 2px 6px rgba(26,155,240,.35)}
+.btn.pri:hover{background:var(--blue2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.left{margin-right:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid #edf0f3;text-align:left;white-space:nowrap}
+th{background:#f6f8fa;color:#475467;font-weight:600;font-size:12px;position:sticky;top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl{max-height:440px;overflow:auto;border:1px solid #edf0f3;border-radius:8px}
+td input{width:95px;border:1px solid #cfd5dd;border-radius:5px;padding:4px 6px;text-align:right;font-family:inherit}
+tr.cx td{color:#98a2b3;text-decoration:line-through}
+tr.cur td{background:#fffbea}
+.gain{color:var(--ok);font-weight:600}.loss{color:var(--red);font-weight:600}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:4px;color:#fff;vertical-align:middle;letter-spacing:.02em}
+.tS{background:var(--tS)}.tC{background:var(--tC)}.tD{background:var(--tD)}.t3{background:var(--t3)}
+body.notags .tag{display:none}
+.note{background:#f4f8fd;border:1px solid #d6e6f8;border-radius:8px;padding:10px 12px;font-size:13px;color:#33475b;margin-top:10px}
+.alert{border-radius:8px;padding:10px 12px;font-size:13px;margin-top:10px;font-weight:600}
+.a-red{background:#fdecec;color:#a12626;border:1px solid #f4c2c2}
+.a-amb{background:#fff6e0;color:#8a5a00;border:1px solid #f1dca6}
+.a-grn{background:#e8f7ed;color:#1f6b3a;border:1px solid #bfe5cb}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .l{font-size:12px;color:var(--mut)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--mut)}
+.bar{height:16px;background:#edf0f3;border-radius:8px;overflow:hidden;margin:6px 0 2px}
+.bar div{height:100%;background:linear-gradient(90deg,#1aa3ff,#5fd37a);transition:width .3s}
+.bar.lp div{background:linear-gradient(90deg,#7a4fc9,#b48cf0)}
+.log{font-size:12.5px;max-height:260px;overflow:auto;font-family:Consolas,monospace;background:#0f1a2b;color:#cfe0f5;border-radius:8px;padding:10px 12px}
+.log div{padding:2px 0;border-bottom:1px dashed #243652}
+.log .t{color:#8ea0bb}
+pre.msg{background:#0f1a2b;color:#d9f2de;border-radius:8px;padding:12px;font-size:12.5px;overflow:auto;margin:0;white-space:pre}
+.doc{border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:13px;background:#fffdf8}
+.doc h5{margin:0 0 8px;font-size:14px}
+.doc table td{white-space:normal}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut);align-items:center}
+.fitcard{border-left:4px solid var(--blue)}
+.fitcard ul{margin:6px 0 0;padding-left:18px}
+.fitcard li{margin:5px 0;line-height:1.45}
+.mod{font-family:Consolas,monospace;font-size:12px;background:#eef1f5;padding:0 5px;border-radius:4px}
+svg text{font-family:"Segoe UI",Arial,sans-serif}
+.muted{color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.toast{position:fixed;right:22px;bottom:22px;background:#15233b;color:#fff;padding:11px 16px;border-radius:8px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .25s;pointer-events:none;z-index:20;max-width:420px}
+.toast.on{opacity:1}
+.footer{color:var(--mut);font-size:12px;margin-top:18px}
+.hbtn{border:0;background:none;cursor:pointer;padding:6px;border-radius:6px;display:grid;gap:4px}
+.hbtn span{display:block;width:20px;height:2px;background:#344054}
+.hbtn:hover{background:#f0f2f5}
+.brand .hb{cursor:pointer}
+aside{transition:width .25s ease}
+body.mini aside{width:68px}
+body.mini aside .logo, body.mini .navgrp, body.mini .navi > div:not(.ic){display:none}
+body.mini .navi{justify-content:center;padding:11px 0}
+body.mini .brand{justify-content:center;padding:16px 0}
+body.hide aside{width:0;overflow:hidden}
+.status{position:sticky;top:62px;z-index:4;box-shadow:0 2px 6px rgba(16,24,40,.05)}
+.status .ttl{font-weight:700;color:#344054;text-transform:uppercase;font-size:11.5px;letter-spacing:.06em;padding-right:8px;border-right:1px solid var(--line)}
+.steps{display:flex;gap:0;margin:0 0 14px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.steps div{flex:1;padding:9px 10px;font-size:12px;color:var(--mut);border-right:1px solid #edf0f3;line-height:1.35}
+.steps div:last-child{border-right:0}
+.steps div b{display:block;color:#344054;font-size:12.5px}
+.steps div.done{background:#f0faf3}.steps div.done b{color:#1f7a3d}
+.steps div.cur{background:rgba(33,150,243,.14)}.steps div.cur b{color:var(--blue2)}
+.tip{position:relative;display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#98a2b3;color:#fff;font-size:10px;font-weight:800;cursor:help;margin-left:4px;font-style:normal;vertical-align:middle}
+.tip .tt{display:none;position:absolute;left:50%;top:21px;transform:translateX(-50%);width:340px;background:#15233b;color:#e8eef6;padding:10px 12px;border-radius:8px;font-size:12px;font-weight:400;line-height:1.5;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.25);text-align:left;white-space:normal}
+.tip .tt b{color:#fff}
+.tip:hover .tt{display:block}
+@media (max-width:1300px){.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== Curiosity theme: obsidian ===== */
+html{color-scheme:dark}
+:root{
+  --nav:#07090e; --nav2:#111826; --navtxt:#c9d1dc; --act:#3aa0f0;
+  --bg:#05070b; --card:#0c111a; --line:#1c2635; --ro:#101723; --txt:#e6e9ef; --mut:#8b96a8;
+  --blue:#2196f3; --blue2:#1a7fd1; --green:#3fbf7f; --gold:#e8b84a;
+  --red:#ef6b6b; --amber:#e8b84a; --ok:#4cc38a;
+  --tS:#2f9e6a; --tC:#2f7fe0; --tD:#c99a1f; --t3:#8a63d6;
+}
+body{font-family:"Plus Jakarta Sans","Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+::selection{background:rgba(33,150,243,.35)}
+aside{background:var(--nav);border-right:1px solid var(--line)}
+.brand{border-bottom:1px solid var(--line)}
+.logo{color:#f1f4f8}.logo b{color:var(--blue)}
+.navgrp{color:#5f6b7d}
+.navi .ic{background:#141c2a;color:#9fb3cc;border:1px solid #1f2b3d}
+.navi.on .ic{background:rgba(33,150,243,.18);color:#8cc8ff;border-color:#24507a}
+.navi small{color:#6b7689}
+.top{background:rgba(7,9,14,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top:before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,#2196f3 0%,#2196f3 22%,#e8b84a 28%,#1c2635 28%)}
+.top .logo2{color:#f1f4f8}
+.search{border:1px solid var(--line);background:#0b1018;color:var(--mut)}
+.user b{color:var(--txt)}
+.mb{color:var(--blue)}
+h1{color:#3aa0f0;font-weight:600}
+.crumb{color:#a9b3c2}
+.status{background:var(--card);border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.status .ttl{color:#c9d1dc;border-right:1px solid var(--line)}
+.p-draft{background:#1a2230;color:#b4bfcd}.p-saved{background:rgba(33,150,243,.16);color:#7cc0ff}.p-live{background:rgba(76,195,138,.15);color:#6fdca3}
+.p-ko{background:rgba(239,107,107,.15);color:#ff8f8f}.p-mat{background:rgba(155,123,224,.16);color:#c3a9ff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.card h4{color:var(--mut)}
+.f label,.big label{color:#a9b3c2}
+.f input,.f select{background:#080c13;border:1px solid #243044;color:var(--txt)}
+.f input:focus,.f select:focus,td input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 2px rgba(33,150,243,.25)}
+.f input[readonly],.f select[disabled]{background:var(--ro);color:#aeb8c6}
+.toggle{border:1px solid #243044}
+.toggle button{background:#101723;color:#9aa5b5}
+.toggle button.on{background:linear-gradient(#2aa3ff,#1a7fd1);color:#fff}
+.big{border:1px solid #243044;background:#080c13}
+.big input{background:transparent;color:var(--txt)}
+.btn{background:transparent;border:1px solid var(--blue);color:#7cc0ff}
+.btn:hover{background:rgba(33,150,243,.12)}
+.btn.pri{background:var(--blue);color:#fff;box-shadow:0 2px 10px rgba(33,150,243,.35)}
+th,td{border-bottom:1px solid #161f2c}
+th{background:#0f1520;color:#a9b3c2}
+.tbl{border:1px solid var(--line)}
+td input{background:#080c13;border:1px solid #243044;color:var(--txt)}
+tr.cx td{color:#5b6678}
+tr.cur td{background:rgba(232,184,74,.10)}
+.note{background:#0b1626;border:1px solid #1c3350;color:#b9c6d6}
+.a-red{background:rgba(239,107,107,.10);color:#ff9a9a;border:1px solid rgba(239,107,107,.35)}
+.a-amb{background:rgba(232,184,74,.10);color:#f3d48a;border:1px solid rgba(232,184,74,.35)}
+.a-grn{background:rgba(76,195,138,.10);color:#86e0b2;border:1px solid rgba(76,195,138,.35)}
+.kpi{background:var(--card);border:1px solid var(--line)}
+.bar{background:#151d2a}
+.bar div{background:linear-gradient(90deg,#2196f3,#4cc38a)}
+.log,pre.msg{background:#070a10;border:1px solid var(--line)}
+.log div{border-bottom:1px dashed #1c2635}
+.doc{background:#0a0f17;border:1px solid var(--line)}
+.mod{background:#142033;color:#8cc8ff}
+.toast{background:#111826;border:1px solid #24507a;color:#e6e9ef}
+.hbtn span{background:#c9d1dc}
+.hbtn:hover{background:#111826}
+.brand .hb,.brand .hb:after{border-color:#c9d1dc}
+.tip{background:#3a4558}
+.tip .tt{background:#0f1520;border:1px solid #24507a;color:#d5dde8}
+.steps{background:var(--card);border:1px solid var(--line)}
+svg text{font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif}
+details summary{color:#a9b3c2}
+a{color:#3aa0f0}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#1f2a3a;border-radius:6px}::-webkit-scrollbar-track{background:transparent}
+
+/* r2: brighter labels, stronger borders, distinct table headers */
+:root{--line:#2b3a50}
+.f label,.big label,.legend,.status .k{color:#c9d3e0}
+.f .hint{color:#98a4b6}
+.card,.kpi,.status,.tbl,.doc,.steps{border-color:#2f4058}
+.f input,.f select,.big,td input,.toggle{border-color:#33455f}
+th{background:#16243a;color:#e6edf6;border-bottom:1px solid #34507a}
+th,td{border-bottom-color:#1f2b3c}
+aside,.brand,.top{border-color:#2b3a50}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><div class="hb" id="sideTog2" title="Collapse menu"></div><div class="logo">Curiosity <b>Treasury</b></div></div>
+  <div class="navgrp">Foreign Exchange · TARF</div>
+  <div class="navi on" data-p="fo"><div class="ic">FO</div><div>TARF Deal Capture<small>Front Office</small></div></div>
+  <div class="navi" data-p="pda"><div class="ic">PD</div><div>Pre-Deal Analytics<small>Front Office</small></div></div>
+  <div class="navi" data-p="mo"><div class="ic">MO</div><div>Limits &amp; Exposure<small>Middle Office</small></div></div>
+  <div class="navi" data-p="trk"><div class="ic">TT</div><div>Fixing &amp; Target Tracker<small>Front / Middle Office</small></div></div>
+  <div class="navi" data-p="bo"><div class="ic">BO</div><div>Confirmations &amp; Settlement<small>Back Office</small></div></div>
+  <div class="navi" data-p="acc"><div class="ic">AR</div><div>Accounting &amp; Reporting<small>Back Office</small></div></div>
+</aside>
+<main>
+  <div class="top">
+    <button class="hbtn" id="sideTog" title="Show / collapse / hide the menu"><span></span><span></span><span></span></button>
+    <div class="logo2">Curiosity Treasury</div>
+    <div class="search">&#9906;&nbsp; Quick Search</div>
+    <div class="sp"></div>
+    <div class="fitbar"><label><input type="checkbox" id="showTags" checked> Show fitment tags</label>
+      <span class="tag tS">S</span>Standard <span class="tag tC">C</span>Configuration <span class="tag tD">D</span>Custom build <span class="tag t3">3P</span>Third party</div>
+    <div class="user"><b>MONEX.SALES01</b>TARF Concept · design proposal</div>
+    <div class="mb">ModelBank</div>
+  </div>
+
+  <!-- ===================== FRONT OFFICE ===================== -->
+  <section class="page on" id="pg-fo">
+    <h1>TARF Deal Capture</h1>
+    <div class="crumb">Dashboard / Foreign Exchange / Front Office / TARF Deal Capture</div>
+    <div class="status js-status"></div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>TARF Deal <span class="tag tD">D</span></h3>
+        <div class="f" style="margin-bottom:6px"><label>Customer side on base currency <i>*</i></label></div>
+        <div class="toggle" id="dirTog"><button data-d="1">BUY</button><button data-d="-1" class="on">SELL</button></div>
+        <div class="fields" style="grid-template-columns:1fr 1fr;margin-top:14px">
+          <div class="f"><label>Buy <i>*</i></label><select id="buyCcy" disabled></select></div>
+          <div class="f"><label>Sell <i>*</i></label><select id="sellCcy" disabled></select></div>
+        </div>
+        <div class="fields" style="grid-template-columns:1fr;margin-top:12px">
+          <div class="f"><label>Deal Type <i>*</i></label><select id="dealType"><option>TARF (Target Accrual Redemption Forward)</option></select><span class="hint">New deal type: parent structure with linked forwards</span></div>
+          <div class="f"><label>Currency Pair <i>*</i></label><select id="pair"></select></div>
+          <div class="f"><label>Portfolio <i>*</i></label><select id="portfolio"><option>MONEX-CUST-STRUCT</option><option>LQDT</option></select></div>
+          <div class="f"><label>Customer <i>*</i> <span class="tag tS">S</span></label><input id="cust" value="Iberia Components S.L. (sample)"><span class="hint">MiFID II class: <b>Professional client</b> · LEI on file</span></div>
+        </div>
+        <div class="chk"><input type="checkbox" id="approp" checked><label for="approp">Appropriateness check done for a complex product <span class="tag tC">C</span></label></div>
+        <div class="chk"><input type="checkbox" id="kid" checked><label for="kid">Costs &amp; charges disclosed (see Pre-Deal Analytics) <span class="tag tC">C</span></label></div>
+      </div>
+
+      <div class="card">
+        <h3>Structure terms <span class="tag tD">D</span></h3>
+        <div class="fields">
+          <div class="big" style="grid-column:span 1"><label>Notional per fixing (<span class="js-baseccy">EUR</span>) <i style="color:var(--red)">*</i></label><div class="row"><span class="js-baseccy">EUR</span><input id="notional" value="1,000,000"></div></div>
+          <div class="f"><label>Customer strike (Deal Rate) <i>*</i></label><input id="strike" class="num" value="1.1100" readonly><span class="hint js-enh"></span></div>
+          <div class="f"><label>Leverage on losing fixings <i>*</i><span class="tip">i<span class="tt">Notional multiplier on losing fixings. 2.0 = EUR 1m on gains, EUR 2m on losses. 1.0 = no leverage.</span></span></label><input id="lev" class="num" value="2.0"><span class="js-levmsg hint">Product range 1.0–3.0 (set by Monex risk)</span></div>
+          <div class="f"><label>Spot Rate</label><input id="spotFo" class="num" readonly></div>
+
+          <div class="f"><label>Target type <i>*</i><span class="tip">i<span class="tt"><b>Pips:</b> sum of per-unit gains. Use with equal notionals.<br><b>Amount:</b> sum of cash gains in quote currency. Use when notionals vary.</span></span></label><select id="tgtType"><option value="PIPS">Pips (accumulated gain per unit)</option><option value="AMT">Amount (gain in quote currency)</option></select></div>
+          <div class="f"><label>Target <i>*</i> <span class="js-tgtunit muted"></span></label><input id="target" class="num" value="1000"><span class="js-tgtmsg hint"></span></div>
+          <div class="f"><label>Knockout type at target fixing <i>*</i><span class="tip">i<span class="tt">Applies on the fixing that reaches the target. All three end the TARF.<br><b>Exact:</b> pays only up to the target (rate adjusted).<br><b>Full:</b> pays the whole fixing at strike; total can exceed target.<br><b>None:</b> pays nothing on that fixing.</span></span></label><select id="koType"><option value="EXACT" title="Last fixing pays only what is needed to reach the target (rate adjusted)">Exact: pay only up to target</option><option value="FULL" title="Last fixing pays the whole gain at the strike; total can exceed the target">Full: pay whole gain</option><option value="NONE" title="Last fixing pays nothing; TARF ends and the client deals at market">None: no payout on KO fixing</option></select></div>
+          <div class="f"><label>Number of fixings <i>*</i></label><input id="nfix" class="num" value="12"></div>
+
+          <div class="f"><label>Frequency <i>*</i></label><select id="freq"><option value="1">Monthly</option><option value="3">Quarterly</option></select></div>
+          <div class="f"><label>Trade Date</label><input id="tradeDate" value="2026-12-22" readonly></div>
+          <div class="f"><label>First fixing date <i>*</i></label><input id="firstFix" type="date" value="2027-01-22"></div>
+          <div class="f"><label>Fixing source &amp; cut-off <i>*</i><span class="tip">i<span class="tt">Benchmark rate published on the fixing date. Fixing date = value date − 2 business days (T+2 spot), both currency calendars.</span></span> <span class="tag tC">C</span></label><select id="fixSrc"><option>WM/Reuters 16:00 London</option><option>ECB 14:15 CET</option><option>Bloomberg BFIX 16:00 London</option></select></div>
+
+          <div class="f"><label>Settlement type <i>*</i><span class="tip">i<span class="tt"><b>Deliverable</b> (market standard): gross exchange at strike, 1x on gains, leverage × on losses.<br><b>Cash-settled:</b> net difference only.</span></span></label><select id="settle"><option value="DEL">Deliverable (gross at strike)</option><option value="CASH">Cash-settled (net gain/loss)</option></select></div>
+          <div class="f"><label>Notional schedule</label><select id="schedType"><option value="EQ">Equal every fixing</option><option value="CU">Custom per fixing (edit below)</option></select></div>
+          <div class="f"><label>Purpose <i>*</i></label><select><option>HEDGING – IMPORT PAYMENTS</option><option>HEDGING – EXPORT RECEIPTS</option></select></div>
+          <div class="f"><label>Customer deal ID / UTI <span class="tag tS">S</span></label><input id="uti" readonly value="—"></div>
+        </div>
+
+        <h4>Liquidity-provider quote &amp; cover trade <span class="tag tS">S</span> <span class="tag tC">C</span> <span class="tag tD">D</span></h4>
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><button class="btn" id="bRfq">Request LP quotes</button><span class="muted js-rfqmsg" style="font-size:12.5px"></span></div>
+        <div class="tbl" style="margin-bottom:12px"><table id="rfqTbl"><thead><tr><th>LP</th><th>Quote ref</th><th class="n">Zero-cost strike</th><th>Terms quoted</th><th>Valid</th><th></th></tr></thead><tbody></tbody></table></div>
+        <div class="fields">
+          <div class="f"><label>LP Counterparty <i>*</i></label><select id="lp" disabled><option>LP Bank A (sample) · ISDA/CSA</option><option>LP Bank B (sample) · ISDA/CSA</option><option>LP Bank C (sample) · ISDA/CSA</option></select></div>
+          <div class="f"><label>Monex margin method <i>*</i><span class="tip">i<span class="tt"><b>Strike spread:</b> LP strike better than the client's. LP leg can knock out first.<br><b>Upfront from LP:</b> identical terms; LP pays Monex at inception. Knockouts match.<br><b>Fee from client:</b> identical terms at zero-cost strike; client pays a fee.</span></span></label><select id="mMethod"><option value="SPREAD">Strike spread (Cover Rate)</option><option value="UPLP">Upfront from LP, same terms</option><option value="FEE">Fee from client, same terms</option></select></div>
+          <div class="f js-spreadF"><label class="js-spreadLbl">Margin spread (pips)</label><input id="spread" class="num" value="50"></div>
+          <div class="f js-upF" style="display:none"><label>Upfront from LP (<span class="js-quoteccy">USD</span>) <i>*</i></label><input id="upfront" class="num" placeholder="LP quote"><span class="hint">Amount the LP pays Monex at inception, as quoted</span></div>
+          <div class="f js-feeF" style="display:none"><label>Upfront fee (<span class="js-baseccy">EUR</span>)</label><input id="fee" class="num" value="25,000"></div>
+          <div class="f"><label>Cover Rate (LP strike)</label><input id="lpStrike" class="num" readonly></div>
+          <div class="f" style="grid-column:span 2"><label>LP deal ID / UTI <span class="tag tS">S</span></label><input id="lpDeal" readonly value="—"></div>
+        </div>
+        <div class="note js-mnote"></div>
+
+        <div class="btns">
+          <button class="btn left" id="bClear">Clear</button>
+          <button class="btn" id="bGen">Generate Schedule</button>
+          <button class="btn" id="bPda">Pre-Deal Analytics</button>
+          <button class="btn" id="bLim">Limit Check</button>
+          <button class="btn" id="bSlip">Deal Slip</button>
+          <button class="btn pri" id="bSave">Save</button>
+          <button class="btn pri" id="bAuth">Authorise</button>
+        </div>
+        <div class="js-foMsg"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>Fixing schedule: one TARF = a strip of linked forwards <span class="tag tS">S</span> <span class="tag tD">D</span></h3>
+      <div class="muted" style="font-size:12.5px;margin-bottom:8px">Each row books one customer forward (FXMerchant) and one mirror forward with the LP (FX interbank). The parent holds the strike, target, leverage and running total. Leverage top-ups are booked at a losing fixing.</div>
+      <div class="tbl"><table id="schedTbl"><thead><tr><th>#</th><th>Fixing date</th><th>Value date</th><th class="n">Notional 1x</th><th class="n">Notional if losing</th><th class="n">Market forward</th><th class="n">Strike vs forward (pips)</th><th>Customer fwd ref</th><th>LP fwd ref</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- ===================== PRE-DEAL ANALYTICS ===================== -->
+  <section class="page" id="pg-pda">
+    <h1>Pre-Deal Analytics</h1>
+    <div class="crumb">Dashboard / Foreign Exchange / Front Office / Pre-Deal Analytics</div>
+    <div class="status js-status"></div>
+    <div class="alert a-amb">Indicative, for the sales conversation and client disclosure. Not a valuation: pricing and MTM come from the LP or a pricer <span class="tag t3">3P</span></div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>Market data &amp; assumptions <span class="tag tS">S</span> <span class="tag tD">D</span></h3>
+      <div class="fields" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+        <div class="f"><label>Spot</label><input id="pSpot" class="num" readonly><span class="hint">Rate feed</span></div>
+        <div class="f"><label>Forward points per month</label><input id="pPts" class="num" readonly><span class="hint">Rate feed</span></div>
+        <div class="f"><label>Volatility (% p.a.)</label><input id="pVol" class="num" value="7.5"><span class="hint">Assumed. In production: LP / vol surface</span></div>
+        <div class="f"><label>&nbsp;</label><button class="btn pri" id="bRun">Run analytics</button></div>
+      </div>
+      <details style="margin-top:10px"><summary class="muted" style="cursor:pointer;font-size:12.5px">How this is calculated · simulation settings</summary>
+        <div class="note">Engine in this concept: 5,000 simulated paths of monthly fixings (random moves around the forward, at the volatility above), each run through the TARF rules on this deal (target, knockout type, leverage). In the product this sits in the pre-deal analytics service <span class="tag tD">D</span>; pricing stays with the LP or a pricer <span class="tag t3">3P</span>.</div>
+        <div class="fields" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px">
+          <div class="f"><label>Paths</label><input id="pN" class="num" value="5000"></div>
+          <div class="f"><label>Seed (repeatable results)</label><input id="pSeed" class="num" value="42"></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="kpis" style="margin-top:14px" id="mcKpis"></div>
+
+    <div class="two">
+      <div class="card"><h3>What if spot moves and stays there?</h3><div class="tbl"><table id="scnTbl"><thead><tr><th>Spot path</th><th>Outcome</th><th class="n">Notional dealt</th><th class="n">Client result vs market</th></tr></thead><tbody></tbody></table></div><div class="muted" style="font-size:12px;margin-top:6px">Losses (red) come from leveraged fixings that run to maturity.</div></div>
+      <div class="card"><h3>Strike vs market forward</h3><div id="fwdChart"></div><div class="js-fwdTxt muted" style="font-size:12.5px"></div></div>
+    </div>
+
+    <details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;font-size:15px">More detail: simulated outcomes</summary>
+      <div class="two" style="margin-top:12px">
+        <div><h4>Client result across all paths</h4><div id="histChart"></div><div class="muted" style="font-size:12.5px">Green spike = target cap (best case). Red tail = leveraged losses.</div></div>
+        <div><h4>Fixing at which it knocks out</h4><div id="koChart"></div><div class="muted js-dealt" style="font-size:12.5px"></div></div>
+      </div>
+    </details>
+    <div class="card" style="margin-top:14px"><h3>Costs &amp; charges (MiFID II ex-ante) <span class="tag tC">C</span></h3><div id="costs"></div></div>
+  </section>
+
+  <!-- ===================== MIDDLE OFFICE ===================== -->
+  <section class="page" id="pg-mo">
+    <h1>Limits &amp; Exposure</h1>
+    <div class="crumb">Dashboard / Foreign Exchange / Middle Office / Limits &amp; Exposure</div>
+    <div class="status js-status"></div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Limit parameters <span class="tag tS">S</span> <span class="tag tC">C</span></h3>
+        <div class="fields" style="grid-template-columns:1fr">
+          <div class="f"><label>Customer credit line (<span class="js-baseccy">EUR</span>)</label><input id="cLimit" class="num" value="2,500,000"></div>
+          <div class="f"><label>PFE add-on (% of remaining leveraged notional)</label><input id="addon" class="num" value="8"><span class="hint">Configured by Monex risk for TARF product</span></div>
+          <div class="f"><label>Latest MTM to customer (<span class="js-quoteccy">USD</span>, negative = customer owes) <span class="tag t3">3P</span></label><input id="mtm" class="num" value="0"><span class="hint">Uploaded daily from LP valuation statement or pricer</span></div>
+          <div class="f"><label>Max leverage allowed</label><input id="maxLev" class="num" value="3.0"></div>
+        </div>
+        <div class="btns"><button class="btn pri" id="bLim2">Re-run limit check</button></div>
+      </div>
+      <div>
+        <div class="kpis" id="moKpis" style="grid-template-columns:repeat(3,1fr)"></div>
+        <div class="card"><h3>Pre-trade and ongoing checks <span class="tag tS">S</span> <span class="tag tD">D</span></h3>
+          <table id="chkTbl"><thead><tr><th>Check</th><th>Basis</th><th>Result</th></tr></thead><tbody></tbody></table>
+          <div class="note">Exposure uses the <b>leveraged</b> notional of every remaining fixing, not 1x. Using 1x would understate it. Limits are re-checked after each fixing and on each daily MTM upload. A knockout releases the remaining exposure.</div>
+        </div>
+        <div class="card" style="margin-top:14px"><h3>LP side <span class="tag tS">S</span></h3>
+          <table><tbody id="lpTbl"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TRACKER ===================== -->
+  <section class="page" id="pg-trk">
+    <h1>Fixing &amp; Target Tracker</h1>
+    <div class="crumb">Dashboard / Foreign Exchange / Front Office / Fixing &amp; Target Tracker</div>
+    <div class="status js-status"></div>
+    <div class="kpis" id="trkKpis"></div>
+    <div class="two">
+      <div class="card"><h3>Customer TARF: target used <span class="tag tD">D</span></h3><div class="bar"><div id="barC" style="width:0"></div></div><div class="js-barCtxt muted" style="font-size:12.5px"></div></div>
+      <div class="card"><h3>LP TARF (mirror): target used <span class="tag tD">D</span></h3><div class="bar lp"><div id="barL" style="width:0"></div></div><div class="js-barLtxt muted" style="font-size:12.5px"></div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Linked deals under structure <span class="js-strref"></span> <span class="tag tS">S</span></h3><table><thead><tr><th>Deal</th><th>Deal ID</th><th>Counterparty</th><th>Direction</th><th class="n">Strike</th><th class="n">Running total</th><th>Status</th><th>UTI</th></tr></thead><tbody id="dealTbl"></tbody></table></div>
+    <div class="js-sync"></div>
+    <div class="card" style="margin-top:14px">
+      <h3>Fixings <span class="tag tD">D</span> <span class="tag tS">S</span></h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <span class="muted" style="font-size:12.5px">Load sample fixing rates:</span>
+        <button class="btn" data-scn="A">A · Target hit, knockout at fixing 5</button>
+        <button class="btn" data-scn="B">B · Adverse run, no knockout</button>
+        <button class="btn" data-scn="C">C · LP knocks out first (strike spread only)</button>
+        <span style="flex:1"></span>
+        <button class="btn" id="bReset">Reset fixings</button>
+        <button class="btn pri" id="bNext">Run next fixing</button>
+        <button class="btn pri" id="bAll">Run all</button>
+      </div>
+      <div class="tbl"><table id="trkTbl"><thead><tr><th>#</th><th>Forward refs (cust / LP)</th><th>Fixing date</th><th class="n" title="WM/Reuters 16:00 on fixing date (value date − 2 business days)">Fixing rate (WMR)</th><th class="n">Gain/loss pips</th><th>Outcome</th><th class="n">Notional dealt</th><th class="n">Customer rate</th><th class="n">Customer P&amp;L vs mkt</th><th class="n">Running total</th><th class="n">LP rate</th><th class="n">LP notional</th><th class="n">LP running total</th><th class="n">Monex margin</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Event log</h3><div class="log" id="log"></div></div>
+  </section>
+
+  <!-- ===================== BACK OFFICE ===================== -->
+  <section class="page" id="pg-bo">
+    <h1>Confirmations &amp; Settlement</h1>
+    <div class="crumb">Dashboard / Foreign Exchange / Back Office / Confirmations &amp; Settlement</div>
+    <div class="status js-status"></div>
+    <div class="card"><div class="fields" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      <div class="f"><label>Event</label><select id="boEvt"></select></div>
+      <div class="f"><label>Settlement type</label><input id="boSettle" readonly></div>
+    </div></div>
+    <div class="card" style="margin-top:14px"><h3>Settlement instructions <span class="tag tS">S</span></h3><table id="setTbl"><thead><tr><th>Leg</th><th>Counterparty</th><th>Value date</th><th>Monex pays</th><th>Monex receives</th><th>Rate</th><th>Status</th></tr></thead><tbody></tbody></table>
+      <div class="btns"><button class="btn" id="bMatch">Mark confirmations matched</button><button class="btn pri" id="bRel">Release settlement</button></div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="card"><h3>Customer document <span class="tag tC">C</span></h3><div id="custDoc"></div></div>
+      <div class="card"><h3>LP confirmation · SWIFT MT300 <span class="tag tS">S</span></h3><pre class="msg" id="mt300"></pre><div class="muted" style="font-size:12px;margin-top:6px">The parent TARF terms go to the LP as an ISDA long-form confirmation. One MT300 is sent per settled fixing leg. BICs are placeholders.</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== ACCOUNTING & REPORTING ===================== -->
+  <section class="page" id="pg-acc">
+    <h1>Accounting &amp; Reporting</h1>
+    <div class="crumb">Dashboard / Foreign Exchange / Back Office / Accounting &amp; Reporting</div>
+    <div class="status js-status"></div>
+    <div class="card"><div class="fields" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="f"><label>Event</label><select id="accEvt"></select></div></div></div>
+    <div class="card" style="margin-top:14px"><h3>Accounting entries, Monex books (illustrative, IFRS 9 FVTPL) <span class="tag tS">S</span> <span class="tag tC">C</span></h3>
+      <table id="accTbl"><thead><tr><th>Step</th><th>Debit</th><th>Credit</th><th class="n">Amount</th><th>Ccy</th></tr></thead><tbody></tbody></table>
+      <div class="note">Notional is held off balance sheet at 1x for each fixing and reversed when the fixing settles or is cancelled. Leverage top-ups are booked at the losing fixing. Curiosity Treasury posts the daily MTM <span class="tag tS">S</span>, but the value comes from outside <span class="tag t3">3P</span>: a pricer feed, or the LP's valuation statement with independent checks. Native forward revaluation can't value a TARF because it ignores the target, knockout and leverage.</div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Regulatory reporting log: EMIR Refit <span class="tag tS">S</span> <span class="tag tC">C</span></h3>
+      <table id="regTbl"><thead><tr><th>When</th><th>UTI</th><th>Counterparty</th><th>Action / event</th><th>What</th></tr></thead><tbody></tbody></table>
+      <div class="note">Reported as <b>one structured derivative per counterparty</b> (parent UTI), not as 12 forwards. Monex reports on behalf of NFC- clients. The action/event codes for fixings are <b>to be confirmed with Monex compliance</b>.</div>
+    </div>
+  </section>
+
+  <!-- ===================== FITMENT ===================== -->
+  <section class="page" id="pg-fit">
+    <h1>Fitment Summary</h1>
+    <div class="crumb">How the TARF Concept answers Monex's TARF request (design proposal, to be confirmed with product management)</div>
+    <div class="alert a-amb">TARF is not a native product in Curiosity Treasury today. The structured-products module (P28) is dormant. The approach is a <b>TARF parent with linked forwards</b>, built on the existing FX merchant, interbank, limits, SWIFT and accounting components. This suits a broker that hedges every TARF with a matching LP trade, as Monex does. It does not suit a bank that keeps the TARF risk on its own books.</div>
+    <div id="fitCards" class="grid" style="margin-top:14px"></div>
+    <div class="footer">Module names come from the K1 CC26.3 product-process catalogue (P06 FXMerchant, H04 compliance/limits, H13 SWIFT, B6 predealanalytics). Sample customer, LP names, BICs and rates are illustrative.</div>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- reference data (illustrative) ---------- */
+const PAIRS={
+ 'EUR/USD':{b:'EUR',q:'USD',pip:0.0001,dp:4,spot:1.0681,pts:0.0011},
+ 'GBP/USD':{b:'GBP',q:'USD',pip:0.0001,dp:4,spot:1.2749,pts:0.0002},
+ 'EUR/GBP':{b:'EUR',q:'GBP',pip:0.0001,dp:4,spot:0.8377,pts:0.0004},
+ 'EUR/MXN':{b:'EUR',q:'MXN',pip:0.0001,dp:4,spot:21.3000,pts:0.0900},
+ 'USD/JPY':{b:'USD',q:'JPY',pip:0.01,dp:2,spot:151.20,pts:-0.45},
+ 'EUR/CHF':{b:'EUR',q:'CHF',pip:0.0001,dp:4,spot:0.9420,pts:-0.0012}
+};
+const SCN={A:[350,250,-100,200,400,300,300,300,300,300,300,300],
+           B:[100,-200,-500,-700,-800,-900,-900,-900,-900,-900,-900,-900],
+           C:[400,350,150,300,300,300,300,300,300,300,300,300]};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+/* ---------- state ---------- */
+let S=null;
+function fresh(){return{dir:-1,pair:'EUR/USD',status:'DRAFT',sched:[],ref:null,uti:null,lpUti:null,
+  limit:null,cust:{acc:0,ko:false,koIdx:null},lp:{acc:0,ko:false,koIdx:null},next:0,events:[],reg:[],matched:{},released:{}};}
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const P=()=>PAIRS[S.pair];
+function num(v){return parseFloat(String(v).replace(/,/g,''))}
+function fmt(n,dp=0){if(n===null||n===undefined||isNaN(n))return'—';return Number(n).toLocaleString('en-GB',{minimumFractionDigits:dp,maximumFractionDigits:dp})}
+function fr(r){return r===null||r===undefined||isNaN(r)?'—':Number(r).toFixed(P().dp)}
+function sgn(n,dp=0){return (n>0?'+':'')+fmt(n,dp)}
+function cls(n){return n>0?'gain':n<0?'loss':''}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
+function pd(s){const[a,b,c]=s.split('-').map(Number);return new Date(Date.UTC(a,b-1,c))}
+function iso(d){return d.toISOString().slice(0,10)}
+function disp(d){return String(d.getUTCDate()).padStart(2,'0')+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear()}
+function addMonthsClamp(d,m){const y=d.getUTCFullYear(),mo=d.getUTCMonth()+m,day=d.getUTCDate();
+  const last=new Date(Date.UTC(y,mo+1,0)).getUTCDate();return new Date(Date.UTC(y,mo,Math.min(day,last)))}
+function bizFwd(d){const x=new Date(d);while(x.getUTCDay()===0||x.getUTCDay()===6)x.setUTCDate(x.getUTCDate()+1);return x}
+function addBiz(d,n){const x=new Date(d);while(n>0){x.setUTCDate(x.getUTCDate()+1);if(x.getUTCDay()!==0&&x.getUTCDay()!==6)n--}return x}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ---------- read form ---------- */
+function T(){ // terms
+  const p=P();
+  const spread=num($('#spread').value)||0, method=$('#mMethod').value;
+  const z= S.lpZero!=null? S.lpZero : p.spot;
+  const strike= method==='FEE'? z : +(z + S.dir*spread*p.pip).toFixed(p.dp);
+  const lpStrike= method==='SPREAD'? z : strike;
+  const nN=parseInt($('#nfix').value,10)||12, notl=num($('#notional').value)||0;
+  const upEst= spread*p.pip*nN*notl*0.45; // illustrative LP quote: client-strike offset x expected notional dealt
+  const upIn=num($('#upfront').value);
+  const upfront= method==='UPLP'? (isNaN(upIn)?upEst:upIn) : 0;
+  return{strike,lpStrike,zero:z,upfront,method,spread,fee:num($('#fee').value)||0,notional:num($('#notional').value),
+    lev:num($('#lev').value),tgtType:$('#tgtType').value,target:num($('#target').value),koType:$('#koType').value,
+    n:parseInt($('#nfix').value,10),freq:parseInt($('#freq').value,10),first:$('#firstFix').value,
+    settle:$('#settle').value,schedType:$('#schedType').value,lpName:$('#lp').value.split(' ·')[0],cust:$('#cust').value.replace(' (sample)','')};
+}
+function fwd(k){const p=P();return p.spot + p.pts*k*T().freq}
+
+/* ---------- core TARF leg calculation ---------- */
+function legCalc(strike,leg,fixing,notional,t,pip,dir){
+  if(leg.ko) return {skip:true};
+  const g=dir*(fixing-strike)/pip; // gain in pips (+ = customer/holder gains)
+  const r={g,counted:0,dealt:0,rate:strike,pnl:0,ko:false,topUp:0,outcome:''};
+  if(g>1e-9){
+    const units= t.tgtType==='PIPS'? g : g*pip*notional;
+    const rem=t.target-leg.acc;
+    if(units>=rem-1e-9){
+      r.ko=true;
+      if(t.koType==='FULL'){r.counted=units;r.gPaid=g;r.dealt=notional;}
+      else if(t.koType==='EXACT'){r.counted=rem;r.gPaid= t.tgtType==='PIPS'? rem : rem/(pip*notional);r.dealt=notional;}
+      else {r.counted=rem;r.gPaid=0;r.dealt=0;}
+      r.outcome='Gain · knockout ('+t.koType.toLowerCase()+')';
+    } else {r.counted=units;r.gPaid=g;r.dealt=notional;r.outcome='Gain';}
+    r.rate= r.dealt? fixing - dir*r.gPaid*pip : null;
+    r.pnl=r.dealt*r.gPaid*pip;
+  } else if(g<-1e-9){
+    r.dealt=notional*t.lev; r.topUp=notional*(t.lev-1); r.rate=strike; r.pnl=r.dealt*g*pip; r.outcome='Loss · '+t.lev+'x';
+  } else {r.dealt=notional;r.rate=strike;r.outcome='At strike';}
+  return r;
+}
+
+/* ---------- LP quotes (RFQ) ---------- */
+function requestQuotes(quiet){
+  const p=P(); const lev=num($('#lev').value)||2, n=parseInt($('#nfix').value,10)||12, fq=parseInt($('#freq').value,10)||1;
+  let avg=0; for(let k=1;k<=n;k++) avg+=p.spot+p.pts*k*fq; avg/=n;
+  const tgt=num($('#target').value), tPrice= $('#tgtType').value==='PIPS'? tgt*p.pip : tgt/(num($('#notional').value)||1);
+  const adj=Math.pow(Math.max(tPrice,1e-9)/(0.092*p.spot),-0.25);
+  const base=avg*(1 - S.dir*0.037*Math.sqrt(lev/2)*adj);
+  const r5=v=>Math.round(v/(5*p.pip))*5*p.pip;
+  const ko=$('#koType').value.toLowerCase();
+  // each LP quotes the zero-cost strike for the same terms; later LPs are 10 / 25 pips worse for the client
+  S.quotes=[['LP Bank A',0],['LP Bank B',10],['LP Bank C',25]].map((q,i)=>({lp:q[0],ref:'Q'+(48210+i*7),
+    zero:+r5(base + S.dir*q[1]*p.pip).toFixed(p.dp),terms:`${n} fixings · ${lev}x · target ${fmt(tgt)}${$('#tgtType').value==='PIPS'?' pips':' '+p.q} · ${ko}`}));
+  selectQuote(0,true);
+  if(!quiet)toast('3 LP quotes received (valid 30s). Best: '+S.quotes[0].lp+' at '+fr(S.quotes[0].zero));
+}
+function selectQuote(i,quiet){$('#upfront').value='';const q=S.quotes[i];S.qSel=i;S.lpZero=q.zero;$('#lp').value=[...$('#lp').options].find(o=>o.text.startsWith(q.lp))?.value||$('#lp').value;
+  S.limit=null; if(!quiet){toast('Selected '+q.lp+' '+q.ref);} renderAll();}
+
+/* ---------- schedule ---------- */
+function genSchedule(quiet){
+  const t=T(); if(!(t.n>0&&t.n<=60)){toast('Number of fixings must be 1–60');return}
+  const first=pd(t.first); const old=S.sched;
+  S.sched=[];
+  for(let i=0;i<t.n;i++){
+    const fd=bizFwd(addMonthsClamp(first,i*t.freq));
+    const keep= t.schedType==='CU' && old[i] ? old[i].notional : t.notional;
+    S.sched.push({i:i+1,fix:fd,val:addBiz(fd,2),notional:keep,fixing:null,res:null,status:'Scheduled'});
+  }
+  if(!quiet)toast('Schedule generated: '+t.n+' fixings, business-day adjusted, value date fixing + 2');
+  renderAll();
+}
+
+/* ---------- limits ---------- */
+function exposure(){
+  const t=T(), p=P(); const lev=t.lev;
+  let remLev=0,rem1=0;
+  S.sched.forEach(r=>{ if((r.status==='Scheduled'||r.status==='Booked')&&!r.cCx){ remLev+=r.notional*lev; rem1+=r.notional; }});
+  if(S.cust.ko) {remLev=0;rem1=0;}
+  const addon=num($('#addon').value)/100, mtm=num($('#mtm').value)||0;
+  const spot=p.spot; const mtmBase= mtm<0? -mtm/spot : 0;
+  const pfe=remLev*addon, pfe1=rem1*addon, used=pfe+mtmBase, lim=num($('#cLimit').value);
+  return{remLev,rem1,pfe,pfe1,mtmBase,used,lim,pct:lim?used/lim*100:0};
+}
+function limitCheck(silent){
+  if(!S.sched.length){toast('Generate the schedule first');return}
+  const e=exposure(), t=T(), maxLev=num($('#maxLev').value);
+  const checks=[
+    ['Customer credit line','PFE add-on on remaining leveraged notional + negative MTM', e.used<=e.lim?'PASS':'BREACH'],
+    ['Leverage within product maximum','Leverage '+t.lev+'x vs max '+maxLev+'x', t.lev<=maxLev&&t.lev>=1?'PASS':'BREACH'],
+    ['Client classification','Professional client required for TARF', 'PASS'],
+    ['Appropriateness (complex product)','Recorded at deal entry', $('#approp').checked?'PASS':'MISSING'],
+    ['Costs & charges disclosed','Ex-ante disclosure incl. embedded margin', $('#kid').checked?'PASS':'MISSING'],
+    ['LP credit / CSA','Mirror trade with '+t.lpName+' under CSA (daily VM)','PASS']
+  ];
+  S.limit={e,checks,ok:checks.every(c=>c[2]==='PASS'),at:new Date()};
+  if(!silent)toast(S.limit.ok?'Limit check passed: '+fmt(e.pct,1)+'% of the customer line used':'Limit check failed: see Middle Office');
+  renderAll();
+}
+
+/* ---------- workflow ---------- */
+function save(){
+  if(!S.sched.length){toast('Generate the schedule first');return}
+  const t=T(); if(t.lev>num($('#maxLev').value)||t.lev<1){toast('Leverage outside product range');return}
+  if(S.lpZero==null){toast('Select an LP quote first');return}
+  S.status='SAVED'; S.ref='TARF2612220001'; S.cDeal='1EC2612220001'; S.lDeal='1IB2612220001';
+  S.sched.forEach(r=>{r.status='Pending auth';r.cref=S.cDeal+'-'+String(r.i).padStart(2,'0');r.lref=S.lDeal+'-'+String(r.i).padStart(2,'0')});
+  log('Saved together: customer deal '+S.cDeal+' + back-to-back LP deal '+S.lDeal+' ('+t.lpName+', quote '+S.quotes[S.qSel].ref+'), both pending authorisation');
+  log('Deal saved '+S.ref+' · '+S.pair+' · customer '+(S.dir<0?'sells ':'buys ')+P().b+' · strike '+fr(t.strike)+' · target '+fmt(t.target)+(t.tgtType==='PIPS'?' pips':' '+P().q));
+  toast('Saved '+S.ref+' with its back-to-back LP deal. Authorisation pending (four-eyes)'); renderAll();
+}
+function authorise(){
+  if(S.status!=='SAVED'){toast('Save the deal first');return}
+  limitCheck(true);
+  if(!S.limit.ok){toast('Cannot authorise: limit or suitability check failed');go('mo');return}
+  const t=T();
+  S.status='LIVE'; S.uti='MNXEUTARF2612220001C'; S.lpUti='MNXEUTARF2612220001L';
+  S.sched.forEach(r=>{r.status='Booked'});
+  log('Authorised (four-eyes) both deals in one step: '+S.sched.length+' customer forwards (FXMerchant) + '+S.sched.length+' LP forwards (FX interbank) released');
+  log('Confirmations generated: customer TARF confirmation; ISDA long-form to '+t.lpName+' for matching');
+  if(t.upfront) log('Upfront receivable from '+t.lpName+': '+fmt(t.upfront)+' '+P().q);
+  log('Limit consumed: '+fmt(S.limit.e.used)+' '+P().b+' ('+fmt(S.limit.e.pct,1)+'% of line)');
+  S.reg.push(['Trade date',S.uti,t.cust,'NEWT / TRAD','New TARF, customer side']);
+  S.reg.push(['Trade date',S.lpUti,t.lpName,'NEWT / TRAD','New TARF, LP side']);
+  S.reg.push(['Daily',S.uti+' / '+S.lpUti,'both','VALU','Daily valuation from uploaded MTM']);
+  toast('Authorised. Customer and LP legs booked'); renderAll();
+}
+function log(m){const d=new Date();S.events.push([d.toTimeString().slice(0,8),m])}
+
+function runFixing(){
+  if(S.status!=='LIVE'){toast(S.status==='DRAFT'||S.status==='SAVED'?'Authorise the deal first':'Structure has ended');return false}
+  const r=S.sched[S.next]; if(!r)return false;
+  if(r.fixing===null||isNaN(r.fixing)){toast('Enter the fixing rate for fixing '+r.i+' or load a sample scenario');return false}
+  const t=T(), p=P();
+  const c=legCalc(t.strike,S.cust,r.fixing,r.notional,t,p.pip,S.dir);
+  const l=legCalc(t.lpStrike,S.lp,r.fixing,r.notional,t,p.pip,S.dir);
+  r.res={c,l};
+  if(!c.skip){S.cust.acc+=c.counted; if(c.ko){S.cust.ko=true;S.cust.koIdx=r.i}}
+  if(!l.skip){S.lp.acc+=l.counted; if(l.ko){S.lp.ko=true;S.lp.koIdx=r.i}}
+  r.cAcc=S.cust.acc; r.lAcc=S.lp.acc;
+  r.margin=(l.skip?0:l.pnl)-(c.skip?0:c.pnl);
+  r.status = c.skip? 'Customer ended' : (c.ko?'Settled · KO':'Settled');
+  const unit=t.tgtType==='PIPS'?' pips':' '+p.q;
+  log('Fixing '+r.i+' @ '+fr(r.fixing)+(c.skip?' · customer leg already ended':' · customer '+c.outcome+' · counted '+fmt(c.counted,0)+unit+' · running '+fmt(S.cust.acc,0)));
+  if(c.topUp>0) log('  Leverage top-up booked: '+fmt(c.topUp)+' '+p.b+' on customer and LP forwards (fixing '+r.i+')');
+  if(!c.skip&&c.ko&&t.koType==='EXACT'&&c.gPaid<c.g-1e-9) log('  Exact target: fixing '+r.i+' cancelled and rebooked at adjusted rate '+fr(c.rate));
+  S.reg.push([disp(r.fix),S.uti,t.cust,'MODI / UPDT (tbc)','Fixing '+r.i+' settled'+(c.topUp?' incl. leverage top-up':'')]);
+  if(c.ko){ cancelRest(r.i,'c'); log('KNOCKOUT customer TARF at fixing '+r.i+'. Remaining forwards cancelled (zero charge, contractual)');
+    S.reg.push([disp(r.fix),S.uti,t.cust,'TERM / ETRM','Early termination: target reached']);}
+  if(l.ko){ cancelRest(r.i,'l'); log('KNOCKOUT LP TARF at fixing '+r.i+'. Remaining LP forwards cancelled');
+    S.reg.push([disp(r.fix),S.lpUti,t.lpName,'TERM / ETRM','Early termination: target reached']);}
+  if(S.cust.ko!==S.lp.ko) log('  WARNING: legs out of sync. Monex has an open position on remaining fixings');
+  S.next++;
+  const done = (S.cust.ko&&S.lp.ko) || S.next>=S.sched.length;
+  if(done){
+    if(S.cust.ko&&S.lp.ko) S.status='KO';
+    else if(S.cust.ko||S.lp.ko){ if(S.next>=S.sched.length) S.status='KO'; }
+    else S.status='MATURED';
+    if(S.next>=S.sched.length && !S.cust.ko && !S.lp.ko) log('Matured: all '+S.sched.length+' fixings settled, target not reached');
+  }
+  return true;
+}
+function cancelRest(i,leg){S.sched.forEach(r=>{if(r.i>i){ if(leg==='c'){r.cCx=true} else {r.lCx=true} }})}
+function runAll(){let k=0;while(S.status==='LIVE'&&runFixing())k++;renderAll();if(k)toast(k+' fixing(s) processed')}
+function resetFix(){
+  if(S.status==='DRAFT'||S.status==='SAVED'){toast('Nothing to reset');return}
+  S.cust={acc:0,ko:false,koIdx:null};S.lp={acc:0,ko:false,koIdx:null};S.next=0;S.status='LIVE';
+  S.sched.forEach(r=>{r.res=null;r.status='Booked';r.cCx=false;r.lCx=false});
+  S.reg=S.reg.slice(0,3); S.events=S.events.filter(e=>!/^Fixing|^  |^KNOCKOUT|^Matured/.test(e[1])); S.matched={};S.released={};
+  log('Fixings reset (demo)'); renderAll();
+}
+function loadScn(k){
+  if(!S.sched.length){toast('Generate the schedule first');return}
+  const t=T(),p=P();
+  if(k==='C'&&t.method!=='SPREAD'){toast('Scenario C needs margin method = Strike spread at booking');}
+  S.sched.forEach((r,i)=>{ if(!r.res){ const g=SCN[k][i%12]; r.fixing=+(t.strike+S.dir*g*p.pip).toFixed(p.dp);} });
+  toast('Scenario '+k+' fixing rates loaded'); renderAll();
+}
+
+/* ---------- rendering ---------- */
+function statusBar(){
+  const t=T(),p=P();
+  const cls={DRAFT:'p-draft',SAVED:'p-saved',LIVE:'p-live',KO:'p-ko',MATURED:'p-mat'}[S.status];
+  const lab={DRAFT:'Draft',SAVED:'Saved · pending authorisation',LIVE:'Live',KO:'Knocked out',MATURED:'Matured'}[S.status];
+  const done=S.sched.filter(r=>r.res).length;
+  const unit=t.tgtType==='PIPS'?' pips':' '+p.q;
+  return `<span class="ttl">Deal summary</span><span class="k">Structure</span><b>${S.ref||'(new)'}</b>
+  <span class="k">Customer deal</span><b>${S.cDeal||'—'}</b><span class="k">LP deal</span><b>${S.lDeal||'—'}</b>
+  <span class="k">Status</span><span class="pill ${cls}">${lab}</span>
+  <span class="k">Pair</span><b>${S.pair}</b>
+  <span class="k">Customer</span><b>${S.dir<0?'Sells':'Buys'} ${p.b} ${fmt(t.notional)}/fixing</b>
+  <span class="k">Strike</span><b>${fr(t.strike)}</b>
+  <span class="k">Target used</span><b>${fmt(S.cust.acc)} / ${fmt(t.target)}${unit}</b>
+  <span class="k">Fixings</span><b>${done} / ${S.sched.length||t.n}</b>`;
+}
+function renderFO(){
+  const t=T(),p=P();
+  $$('.js-baseccy').forEach(e=>e.textContent=p.b); $$('.js-quoteccy').forEach(e=>e.textContent=p.q);
+  $('#buyCcy').innerHTML=`<option>${S.dir>0?p.b:p.q}</option>`; $('#sellCcy').innerHTML=`<option>${S.dir>0?p.q:p.b}</option>`;
+  $('#spotFo').value=fr(p.spot); $('#strike').value=fr(t.strike);
+  $('#rfqTbl tbody').innerHTML=(S.quotes||[]).map((q,i)=>`<tr ${i===S.qSel?'style="background:rgba(33,150,243,.14)"':''}><td><b>${q.lp}</b></td><td>${q.ref}</td><td class="n">${fr(q.zero)}</td><td>${q.terms}</td><td>30s</td><td>${i===S.qSel?'<span class="pill p-live">Selected</span>':(S.status==='DRAFT'?`<button class="btn" style="padding:3px 10px" data-q="${i}">Select</button>`:'')}</td></tr>`).join('');
+  $$('#rfqTbl [data-q]').forEach(b=>b.onclick=()=>selectQuote(+b.dataset.q));
+  $('.js-rfqmsg').textContent= S.quotes? 'Zero-cost strike = rate at which the LP charges nothing for these terms. Monex sets the client strike off it.' : '';
+  $('#lpStrike').value=fr(t.lpStrike);
+  $('.js-tgtunit').textContent= t.tgtType==='PIPS'?'(pips)':'('+p.q+')';
+  const tm=$('.js-tgtmsg');
+  if(t.tgtType==='PIPS'&&t.schedType==='CU'){tm.className='js-tgtmsg warn';tm.textContent='Notional varies by fixing: a pips target does not cap the money gain. Use Amount.'}
+  else if(t.tgtType==='PIPS'){tm.className='js-tgtmsg hint';tm.textContent='= max gain '+fmt(t.target*p.pip*t.notional)+' '+p.q+' at '+fmt(t.notional)+' '+p.b+' per fixing'}
+  else {tm.className='js-tgtmsg hint';tm.textContent='Cash gain cap, works with equal or varying notionals'}
+  const f1=fwd(1), fN=fwd(t.n); const e1=S.dir*(f1-t.strike)/p.pip, eN=S.dir*(fN-t.strike)/p.pip;
+  $('.js-enh').innerHTML=`${e1>=0?'Better':'Worse'} than the market forward by <b>${fmt(Math.abs(e1))}</b> pips (fixing 1) to <b>${fmt(Math.abs(eN))}</b> pips (fixing ${t.n})`;
+  const lm=$('.js-levmsg'), maxLev=num($('#maxLev').value);
+  if(t.lev>maxLev||t.lev<1){lm.className='js-levmsg err';lm.textContent='Outside product range 1.0–'+maxLev+'. Cannot save'}
+  else if(t.lev>2){lm.className='js-levmsg warn';lm.textContent='Above 2x: needs senior approval and enhanced disclosure'}
+  else {lm.className='js-levmsg hint';lm.textContent='Product range 1.0–'+maxLev+' (set by Monex risk). 1.0 = capped forward, no leverage'}
+  $('.js-spreadF').style.display=t.method!=='FEE'?'':'none'; $('.js-feeF').style.display=t.method==='FEE'?'':'none'; $('.js-upF').style.display=t.method==='UPLP'?'':'none';
+  $('.js-spreadLbl').textContent= t.method==='UPLP'? 'Client strike below zero-cost (pips)' : 'Margin spread (pips)';
+  if(t.method==='UPLP' && !$('#upfront').value) $('#upfront').value=fmt(t.upfront);
+  $('.js-mnote').innerHTML= t.method==='UPLP'
+   ? `<b>Upfront from LP:</b> client and LP trades both at ${fr(t.strike)} (${fmt(t.spread)} pips below the zero-cost strike ${fr(t.zero)}). For giving up those pips the LP pays Monex <b>${fmt(t.upfront)} ${p.q}</b> at inception. Identical terms, so both deals always knock out together.`
+   : t.method==='FEE'
+   ? `<b>Fee from client:</b> both trades at the zero-cost strike ${fr(t.strike)}. Client pays ${fmt(t.fee)} ${p.b} at inception. Knockouts always match.`
+   : `<b>Strike spread:</b> client at ${fr(t.strike)}, LP at ${fr(t.lpStrike)}. The LP leg accrues ${fmt(t.spread)} pips more per winning fixing, so it knocks out first or together (scenario C). After an LP knockout Monex holds the rest of the customer TARF unhedged: it pays if the customer keeps winning (capped at the remaining target) and gains if the customer loses. Fixings between the two strikes deal ${t.lev}x with the client but 1x with the LP.`;
+  $('#uti').value=S.cDeal? S.cDeal+(S.uti?' · '+S.uti:''):'Generated on save';
+  $('#lpDeal').value=S.lDeal? S.lDeal+(S.lpUti?' · '+S.lpUti:''):'Generated on save';
+  const lock= S.status!=='DRAFT';
+  $$('#pg-fo input, #pg-fo select').forEach(el=>{ if(['tradeDate','uti','lpDeal','spotFo','lpStrike','lp','strike'].includes(el.id))return; if(el.closest('#schedTbl'))return; el.disabled=lock;});
+  $$('#dirTog button').forEach(b=>{b.classList.toggle('on',+b.dataset.d===S.dir);b.disabled=lock});
+  $('#bSave').disabled=S.status!=='DRAFT'; $('#bRfq').disabled=lock; $('#bAuth').disabled=S.status!=='SAVED'; $('#bGen').disabled=lock;
+  // schedule table
+  const tb=$('#schedTbl tbody');
+  tb.innerHTML= S.sched.length? S.sched.map((r,k)=>{
+    const fw=fwd(r.i), enh=S.dir*(fw-t.strike)/p.pip;
+    const nCell= (t.schedType==='CU'&&!lock)? `<input data-ni="${k}" value="${fmt(r.notional)}">` : fmt(r.notional);
+    const st= r.cCx?'Cancelled (KO)':r.status;
+    return `<tr class="${r.cCx?'cx':''}"><td>${r.i}</td><td>${disp(r.fix)}</td><td>${disp(r.val)}</td><td class="n">${nCell}</td><td class="n">${fmt(r.notional*t.lev)}</td><td class="n">${fr(fw)}</td><td class="n ${cls(enh)}">${sgn(enh)}</td><td>${r.cref||'—'}</td><td>${r.lref||'—'}</td><td>${st}</td></tr>`}).join('')
+   : `<tr><td colspan="10" class="muted">Click <b>Generate Schedule</b> to build the fixing dates and linked forwards.</td></tr>`;
+  $$('#schedTbl input[data-ni]').forEach(inp=>inp.onchange=()=>{S.sched[+inp.dataset.ni].notional=num(inp.value)||0;renderAll()});
+  const m=$('.js-foMsg');
+  m.innerHTML= S.limit? `<div class="alert ${S.limit.ok?'a-grn':'a-red'}">Limit check ${S.limit.ok?'passed':'failed'}: ${fmt(S.limit.e.used)} ${p.b} used of ${fmt(S.limit.e.lim)} (${fmt(S.limit.e.pct,1)}%). ${S.limit.ok?'':'Open Middle Office for details.'}</div>`:'';
+}
+function renderMO(){
+  const p=P(), e=exposure(), t=T();
+  $('#moKpis').innerHTML=`
+   <div class="kpi"><div class="l">Remaining leveraged notional</div><div class="v">${fmt(e.remLev)}</div><div class="s">${p.b} · at 1x would be ${fmt(e.rem1)}</div></div>
+   <div class="kpi"><div class="l">Exposure used (PFE + negative MTM)</div><div class="v">${fmt(e.used)}</div><div class="s">${p.b} · at 1x would be ${fmt(e.pfe1+e.mtmBase)}</div></div>
+   <div class="kpi"><div class="l">Customer line utilisation</div><div class="v" style="color:${e.pct>100?'var(--red)':e.pct>80?'var(--amber)':'var(--ok)'}">${fmt(e.pct,1)}%</div><div class="bar"><div style="width:${Math.min(100,e.pct)}%;background:${e.pct>100?'var(--red)':''}"></div></div></div>`;
+  $('#chkTbl tbody').innerHTML= S.limit? S.limit.checks.map(c=>`<tr><td>${c[0]}</td><td class="muted" style="white-space:normal">${c[1]}</td><td><span class="pill ${c[2]==='PASS'?'p-live':'p-ko'}">${c[2]}</span></td></tr>`).join('')
+    : `<tr><td colspan="3" class="muted">Run <b>Limit Check</b> from deal capture or here.</td></tr>`;
+  $('#lpTbl').innerHTML=`<tr><td>LP counterparty</td><td><b>${t.lpName}</b></td></tr><tr><td>Agreement</td><td>ISDA + CSA, daily variation margin</td></tr><tr><td>LP strike (Cover Rate)</td><td>${fr(t.lpStrike)}</td></tr><tr><td>LP TARF status</td><td>${S.lp.ko?'Knocked out at fixing '+S.lp.koIdx:(S.status==='DRAFT'||S.status==='SAVED'?'Not booked':'Live')}</td></tr><tr><td>Monex net market risk</td><td>${S.cust.ko!==S.lp.ko?'<b style="color:var(--red)">OPEN: legs out of sync</b>':'Flat (back-to-back)'}</td></tr>`;
+}
+function renderTRK(){
+  const t=T(),p=P(), unit=t.tgtType==='PIPS'?' pips':' '+p.q;
+  const res=S.sched.filter(r=>r.res);
+  const dealt=res.reduce((a,r)=>a+(r.res.c.skip?0:r.res.c.dealt),0), needed=res.reduce((a,r)=>a+(r.res.c.skip?0:r.notional),0);
+  const pnl=Math.round(res.reduce((a,r)=>a+(r.res.c.skip?0:r.res.c.pnl),0))+0, marg=Math.round(res.reduce((a,r)=>a+r.margin,0))+0;
+  const nx=S.sched[S.next];
+  $('#trkKpis').innerHTML=`
+   <div class="kpi"><div class="l">Target remaining (customer)</div><div class="v">${fmt(Math.max(0,t.target-S.cust.acc))}</div><div class="s">${unit.trim()} of ${fmt(t.target)}</div></div>
+   <div class="kpi"><div class="l">Next fixing</div><div class="v" style="font-size:18px">${S.status==='LIVE'&&nx?disp(nx.fix):'—'}</div><div class="s">${S.status==='LIVE'&&nx?'Fixing '+nx.i+' of '+S.sched.length+' · '+$('#fixSrc').value:'No further fixings'}</div></div>
+   <div class="kpi"><div class="l">Notional dealt vs needed</div><div class="v">${fmt(dealt)}</div><div class="s">${p.b} · hedge need ${fmt(needed)} · over-hedged ${fmt(dealt-needed)}</div></div>
+   <div class="kpi"><div class="l">Customer P&amp;L vs market · Monex margin</div><div class="v ${cls(pnl)}">${sgn(pnl)}</div><div class="s">${p.q} · Monex margin ${sgn(marg+Math.round(t.upfront)+(t.method==='FEE'?Math.round(t.fee*p.spot):0))} ${p.q} (${t.method==='SPREAD'?'from fixings':t.method==='UPLP'?'upfront from LP':'fee from client'})</div></div>`;
+  const pc=Math.min(100,S.cust.acc/t.target*100), pl=Math.min(100,S.lp.acc/t.target*100);
+  $('#barC').style.width=pc+'%'; $('#barL').style.width=pl+'%';
+  $('.js-barCtxt').innerHTML=`${fmt(S.cust.acc)} of ${fmt(t.target)}${unit} used (${fmt(pc,0)}%) · strike ${fr(t.strike)} · ${S.cust.ko?'<b style="color:var(--red)">Knocked out at fixing '+S.cust.koIdx+'</b>':'Live'}`;
+  $('.js-barLtxt').innerHTML=`${fmt(S.lp.acc)} of ${fmt(t.target)}${unit} used (${fmt(pl,0)}%) · LP strike ${fr(t.lpStrike)} · ${S.lp.ko?'<b style="color:var(--red)">Knocked out at fixing '+S.lp.koIdx+'</b>':'Live'}`;
+  const remT=Math.max(0,t.target-S.cust.acc), nxN=(S.sched[S.next]||{}).notional||t.notional;
+  const remCash= t.tgtType==='PIPS'? remT*p.pip*nxN : remT;
+  $('.js-sync').innerHTML= S.cust.ko!==S.lp.ko ? `<div class="alert a-red">LP TARF knocked out at fixing ${S.lp.koIdx}; customer TARF still live. Monex is unhedged on the rest of it:<br>· customer wins: Monex pays, capped at the remaining target ${fmt(remT)}${t.tgtType==='PIPS'?' pips':' '+p.q} (about ${fmt(remCash)} ${p.q})<br>· customer loses: Monex gains ${t.lev}x on each losing fixing, until maturity<br>Action to agree with Monex: re-hedge, hold within a residual limit, or unwind.</div>`
+     : (S.status==='KO'? (S.cust.koIdx===S.lp.koIdx? `<div class="alert a-grn">Both legs knocked out together at fixing ${S.cust.koIdx}. Monex stays flat.</div>`
+        : `<div class="alert a-amb">Legs knocked out on different fixings: LP at fixing ${S.lp.koIdx}, customer at fixing ${S.cust.koIdx}. Monex was unhedged in between (see the Monex margin column).</div>`):'');
+  $('#trkTbl tbody').innerHTML= S.sched.length? S.sched.map((r,k)=>{
+    const R=r.res, c=R&&R.c, l=R&&R.l;
+    const editable=!R && S.status!=='KO' && S.status!=='MATURED';
+    const fx= editable? `<input data-fx="${k}" value="${r.fixing===null?'':fr(r.fixing)}" placeholder="rate">` : fr(r.fixing);
+    const cx= r.cCx && !R;
+    const st= R? (c.skip? 'Customer ended':r.status) + (l.skip?'':(l.ko?' · LP KO':'')) : (r.cCx? 'Cancelled (KO)' : (S.status==='LIVE'?'Booked':r.status));
+    return `<tr class="${cx?'cx':''} ${k===S.next&&S.status==='LIVE'?'cur':''}"><td>${r.i}</td><td style="font-size:11.5px;color:#8b96a8">${r.cref?r.cref+'<br>'+r.lref:'—'}</td><td>${disp(r.fix)}</td><td class="n">${fx}</td>
+     <td class="n ${c&&!c.skip?cls(c.g):''}">${c&&!c.skip?sgn(c.g,0):'—'}</td><td>${c&&!c.skip?c.outcome:(c?'—':'')}</td>
+     <td class="n">${c&&!c.skip?fmt(c.dealt):'—'}</td><td class="n">${c&&!c.skip&&c.dealt?fr(c.rate):'—'}</td>
+     <td class="n ${c&&!c.skip?cls(c.pnl):''}">${c&&!c.skip?sgn(c.pnl):'—'}</td><td class="n">${R?fmt(r.cAcc):'—'}</td>
+     <td class="n">${l&&!l.skip&&l.dealt?fr(l.rate):(l&&l.skip?'ended':'—')}</td><td class="n" ${R&&!c.skip&&(l.skip?0:l.dealt)!==c.dealt?'style="background:rgba(232,184,74,.16);color:#f3d48a;font-weight:600" title="LP notional differs from client notional: Monex open on the difference"':''}>${l&&!l.skip?fmt(l.dealt):(l&&l.skip?'0':'—')}</td><td class="n">${R?fmt(r.lAcc):'—'}</td>
+     <td class="n ${R?cls(r.margin):''}">${R?sgn(r.margin):'—'}</td><td>${st}</td></tr>`}).join('')
+   : `<tr><td colspan="15" class="muted">No schedule yet.</td></tr>`;
+  $$('#trkTbl input[data-fx]').forEach(inp=>inp.onchange=()=>{const v=num(inp.value);S.sched[+inp.dataset.fx].fixing=isNaN(v)?null:v});
+  $('#log').innerHTML= S.events.length? S.events.slice().reverse().map(e=>`<div><span class="t">${e[0]}</span> ${e[1]}</div>`).join('') : '<div class="t">No events yet</div>';
+  $('#bNext').disabled=$('#bAll').disabled= S.status!=='LIVE';
+  $('.js-strref').textContent=S.ref||'(unsaved)';
+  const dst=(leg)=> S.status==='DRAFT'?'Draft':S.status==='SAVED'?'Pending authorisation':leg.ko?'Knocked out at fixing '+leg.koIdx:(S.status==='MATURED'?'Matured':'Live');
+  const opp=S.dir<0?'buys':'sells';
+  $('#dealTbl').innerHTML=`<tr><td><b>Customer TARF</b></td><td>${S.cDeal||'—'}</td><td>${t.cust}</td><td>Client ${S.dir<0?'sells':'buys'} ${p.b}</td><td class="n">${fr(t.strike)}</td><td class="n">${fmt(S.cust.acc)} / ${fmt(t.target)}</td><td>${dst(S.cust)}</td><td>${S.uti||'—'}</td></tr>
+   <tr><td><b>LP TARF</b> (back-to-back)</td><td>${S.lDeal||'—'}</td><td>${t.lpName}</td><td>Monex ${S.dir<0?'sells':'buys'} ${p.b}</td><td class="n">${fr(t.lpStrike)}</td><td class="n">${fmt(S.lp.acc)} / ${fmt(t.target)}</td><td>${dst(S.lp)}</td><td>${S.lpUti||'—'}</td></tr>`;
+}
+function evtOptions(sel){
+  const cur=sel.value; let o=`<option value="inc">Inception (trade date)</option>`;
+  S.sched.filter(r=>r.res).forEach(r=>{o+=`<option value="${r.i}">Fixing ${r.i} · ${disp(r.fix)}</option>`});
+  sel.innerHTML=o; if([...sel.options].some(x=>x.value===cur))sel.value=cur; else sel.value=sel.options[sel.options.length-1].value;
+}
+function renderBO(){
+  const t=T(),p=P(); evtOptions($('#boEvt'));
+  $('#boSettle').value= t.settle==='DEL'?'Deliverable: gross exchange at the deal rate':'Cash-settled: net gain/loss in '+p.q;
+  const ev=$('#boEvt').value, sb=$('#setTbl tbody');
+  const live= S.status!=='DRAFT'&&S.status!=='SAVED';
+  if(!live){sb.innerHTML='<tr><td colspan="7" class="muted">Authorise the deal to generate confirmations.</td></tr>';$('#custDoc').innerHTML='<div class="muted">—</div>';$('#mt300').textContent='—';return}
+  const mk=k=>S.released[k]?'Settled':(S.matched[k]?'Confirmed · matched':'Confirmation sent');
+  if(ev==='inc'){
+    sb.innerHTML=`<tr><td>Customer TARF ${S.cDeal}</td><td>${t.cust}</td><td>${disp(pd(t.first))} onwards</td><td colspan="2">Contingent: ${fmt(t.notional*S.sched.length)} ${p.b} over ${S.sched.length} fixings${t.method==='FEE'?' · fee '+fmt(t.fee)+' '+p.b+' receivable':''}</td><td>${fr(t.strike)}</td><td>${mk('inc')}</td></tr>
+    <tr><td>LP TARF ${S.lDeal}</td><td>${t.lpName}</td><td>${disp(pd(t.first))} onwards</td><td colspan="2">Contingent mirror trade${t.upfront?' · upfront '+fmt(t.upfront)+' '+p.q+' receivable from LP':''}</td><td>${fr(t.lpStrike)}</td><td>${mk('inc')}</td></tr>`;
+    $('#custDoc').innerHTML=`<div class="doc"><h5>TARF trade confirmation · ${S.ref}</h5><table>
+     <tr><td>Client</td><td>${t.cust}</td></tr><tr><td>Product</td><td>Target Accrual Redemption Forward, ${S.pair}</td></tr>
+     <tr><td>Client</td><td>${S.dir<0?'Sells':'Buys'} ${p.b} ${fmt(t.notional)} per fixing at ${fr(t.strike)}</td></tr>
+     <tr><td>Leverage</td><td>${t.lev}x notional on any fixing where the fixing rate is ${S.dir<0?'above':'below'} the strike</td></tr>
+     <tr><td>Target</td><td>${fmt(t.target)} ${t.tgtType==='PIPS'?'pips':p.q} of accumulated gain · ${t.koType.toLowerCase()} payout on the target fixing</td></tr>
+     <tr><td>Fixings</td><td>${S.sched.length} × ${t.freq==1?'monthly':'quarterly'} from ${disp(pd(t.first))} · ${$('#fixSrc').value}</td></tr>
+     <tr><td>Settlement</td><td>${t.settle==='DEL'?'Physical delivery, T+2':'Cash settlement in '+p.q}</td></tr>
+     <tr><td>UTI</td><td>${S.uti}</td></tr></table>
+     <div class="muted" style="margin-top:8px;font-size:12px">Risk warning: losses on leveraged fixings are not capped and do not count toward the target.</div></div>`;
+    $('#mt300').textContent=`{1:F01MONXESMMAXXX0000000000}{2:I300LPBKGB2LXXXXN}{4:
+:15A:
+:20:${S.lDeal}
+:21:${S.ref}
+:22A:NEWT
+:94A:BILA
+:22C:LPBK2L${String(Math.round(t.lpStrike*1e4)).slice(-4)}MONXMM
+:82A:MONXESMMXXX
+:87A:LPBKGB2LXXX
+:77D:/TARF/ PARENT TERMS PER ISDA LONG-FORM
+//CONFIRMATION DATED ${disp(pd($('#tradeDate').value)).toUpperCase()}
+:15B:
+:30T:${$('#tradeDate').value.replace(/-/g,'')}
+:30V:${iso(S.sched[0].val).replace(/-/g,'')}
+:36:${fr(t.lpStrike).replace('.',',')}
+:32B:${S.dir<0?p.q:p.b}${fmt(S.dir<0?t.notional*t.lpStrike:t.notional,2).replace(/,/g,'').replace('.',',')}
+:33B:${S.dir<0?p.b:p.q}${fmt(S.dir<0?t.notional:t.notional*t.lpStrike,2).replace(/,/g,'').replace('.',',')}
+-}
+(illustrative: first fixing leg; BICs are placeholders)`;
+    return;
+  }
+  const r=S.sched[+ev-1], c=r.res.c, l=r.res.l, k='f'+r.i;
+  const leg=(name,cp,x,isCust)=>{
+    if(x.skip) return `<tr><td>${name}</td><td>${cp}</td><td colspan="5" class="muted">Leg already knocked out: nothing to settle</td></tr>`;
+    if(!x.dealt) return `<tr><td>${name}</td><td>${cp}</td><td colspan="5" class="muted">No exchange (knockout type "none")</td></tr>`;
+    const baseA=x.dealt, quoteA=x.dealt*x.rate;
+    let pay,rec;
+    if(t.settle==='CASH'){
+      const net=isCust? -x.pnl : x.pnl; // Monex view
+      pay= net<0? fmt(-net,2)+' '+p.q : '—'; rec= net>0? fmt(net,2)+' '+p.q : '—';
+    } else {
+      // customer sells base (dir<0): Monex receives base from customer, pays quote; with LP the reverse
+      const custSellsBase=S.dir<0;
+      const monexRecBase= isCust? custSellsBase : !custSellsBase;
+      pay= monexRecBase? fmt(quoteA,2)+' '+p.q : fmt(baseA,2)+' '+p.b;
+      rec= monexRecBase? fmt(baseA,2)+' '+p.b : fmt(quoteA,2)+' '+p.q;
+    }
+    return `<tr><td>${name}${x.topUp?' <span class="pill p-saved">incl. '+t.lev+'x top-up</span>':''}</td><td>${cp}</td><td>${disp(r.val)}</td><td>${pay}</td><td>${rec}</td><td>${fr(x.rate)}</td><td>${mk(k)}</td></tr>`;
+  };
+  sb.innerHTML=leg('Customer '+r.cref,t.cust,c,true)+leg('LP '+r.lref,t.lpName,l,false);
+  $('#custDoc').innerHTML= c.skip? '<div class="muted">Customer leg ended before this fixing.</div>' : `<div class="doc"><h5>Settlement advice · ${S.ref} · fixing ${r.i}</h5><table>
+    <tr><td>Fixing</td><td>${disp(r.fix)} · ${fr(r.fixing)} (${$('#fixSrc').value})</td></tr>
+    <tr><td>Result</td><td>${c.outcome}: ${sgn(c.g,0)} pips</td></tr>
+    <tr><td>Amount dealt</td><td>${fmt(c.dealt)} ${p.b} at ${c.dealt?fr(c.rate):'—'}</td></tr>
+    <tr><td>Value date</td><td>${disp(r.val)}</td></tr>
+    <tr><td>Target used</td><td>${fmt(r.cAcc)} of ${fmt(t.target)} ${t.tgtType==='PIPS'?'pips':p.q}${c.ko?' · <b>TARF terminated: target reached</b>':''}</td></tr></table></div>`;
+  const x=l.skip?null:l;
+  $('#mt300').textContent= !x||!x.dealt? 'No MT300: LP leg did not settle on this fixing.' :
+`{1:F01MONXESMMAXXX0000000000}{2:I300LPBKGB2LXXXXN}{4:
+:15A:
+:20:${(r.lref||'').replace(/-/g,'')}
+:21:${S.ref}
+:22A:NEWT
+:94A:BILA
+:82A:MONXESMMXXX
+:87A:LPBKGB2LXXX
+:77D:/TARF/FIXING ${r.i} OF ${S.sched.length}${x.topUp?' INCL LEVERAGE TOPUP':''}
+:15B:
+:30T:${iso(r.fix).replace(/-/g,'')}
+:30V:${iso(r.val).replace(/-/g,'')}
+:36:${fr(x.rate).replace('.',',')}
+:32B:${S.dir<0?p.q:p.b}${(S.dir<0?x.dealt*x.rate:x.dealt).toFixed(2).replace('.',',')}
+:33B:${S.dir<0?p.b:p.q}${(S.dir<0?x.dealt:x.dealt*x.rate).toFixed(2).replace('.',',')}
+-}`;
+}
+function renderACC(){
+  const t=T(),p=P(); evtOptions($('#accEvt'));
+  const ev=$('#accEvt').value, tb=$('#accTbl tbody');
+  const live= S.status!=='DRAFT'&&S.status!=='SAVED';
+  if(!live){tb.innerHTML='<tr><td colspan="5" class="muted">Authorise the deal to generate entries.</td></tr>'}
+  else if(ev==='inc'){
+    const tot=S.sched.reduce((a,r)=>a+r.notional,0);
+    let rows=[['Book contingent notional, customer TARF','Forward contracts receivable (memo)','Forward contracts payable (memo)',tot,p.b],
+              ['Book contingent notional, LP TARF','Forward contracts receivable (memo)','Forward contracts payable (memo)',tot,p.b],
+              ['Daily MTM, customer deal: value from pricer feed / LP statement, posted by Curiosity Treasury (Dr/Cr by sign)','Derivative asset / liability (FVTPL)','Unrealised P&L: derivatives',null,p.q],
+              ['Daily MTM, LP deal: same source, opposite sign (largely offsets)','Unrealised P&L: derivatives','Derivative asset / liability (FVTPL)',null,p.q]];
+    if(t.method==='FEE') rows.unshift(['Upfront structuring fee from client','Customer account','Fee income: FX structuring',t.fee,p.b]);
+    if(t.method==='UPLP') rows.unshift(['Upfront from LP (sales credit)','LP settlement account','Fee income: FX structuring (per day-one P&L policy)',t.upfront,p.q]);
+    tb.innerHTML=rows.map(r=>`<tr><td style="white-space:normal">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${r[3]===null?'daily value':fmt(r[3],2)}</td><td>${r[4]}</td></tr>`).join('');
+  } else {
+    const r=S.sched[+ev-1], c=r.res.c, l=r.res.l; const rows=[];
+    if(!c.skip){
+      if(c.topUp) rows.push(['Leverage top-up, customer','Forward contracts receivable (memo)','Forward contracts payable (memo)',c.topUp,p.b]);
+      rows.push(['Reverse contingent, customer fixing '+r.i,'Forward contracts payable (memo)','Forward contracts receivable (memo)',r.notional+(c.topUp||0),p.b]);
+      if(c.dealt){
+        if(t.settle==='DEL'){
+          rows.push(S.dir<0?['Customer delivers '+p.b,'Nostro '+p.b,'Customer settlement account',c.dealt,p.b]:['Monex delivers '+p.b,'Customer settlement account','Nostro '+p.b,c.dealt,p.b]);
+          rows.push(S.dir<0?['Monex pays '+p.q+' at '+fr(c.rate),'Customer settlement account','Nostro '+p.q,c.dealt*c.rate,p.q]:['Customer pays '+p.q+' at '+fr(c.rate),'Nostro '+p.q,'Customer settlement account',c.dealt*c.rate,p.q]);
+        } else rows.push(c.pnl>0?['Net cash to customer','Realised P&L: derivatives','Nostro '+p.q,c.pnl,p.q]:['Net cash from customer','Nostro '+p.q,'Realised P&L: derivatives',-c.pnl,p.q]);
+      }
+    }
+    if(!l.skip&&l.dealt){
+      if(l.topUp) rows.push(['Leverage top-up, LP','Forward contracts receivable (memo)','Forward contracts payable (memo)',l.topUp,p.b]);
+      rows.push(['Reverse contingent, LP fixing '+r.i,'Forward contracts payable (memo)','Forward contracts receivable (memo)',r.notional+(l.topUp||0),p.b]);
+      if(t.settle==='DEL'){
+        rows.push(S.dir<0?['Monex delivers '+p.b+' to LP','LP settlement account','Nostro '+p.b,l.dealt,p.b]:['LP delivers '+p.b,'Nostro '+p.b,'LP settlement account',l.dealt,p.b]);
+        rows.push(S.dir<0?['LP pays '+p.q+' at '+fr(l.rate),'Nostro '+p.q,'LP settlement account',l.dealt*l.rate,p.q]:['Monex pays '+p.q+' at '+fr(l.rate),'LP settlement account','Nostro '+p.q,l.dealt*l.rate,p.q]);
+      }
+    }
+    if(r.margin) rows.push(['Monex margin realised (net of the two legs)',r.margin>0?'Nostro '+p.q:'Trading P&L: FX structured',r.margin>0?'Trading P&L: FX structured':'Nostro '+p.q,Math.abs(r.margin),p.q]);
+    if(c.ko||l.ko){const cnt=S.sched.filter(x=>x.i>r.i).reduce((a,x)=>a+x.notional,0);
+      rows.push(['Knockout: reverse contingents for cancelled fixings'+(c.ko&&l.ko?' (both legs)':c.ko?' (customer leg)':' (LP leg)'),'Forward contracts payable (memo)','Forward contracts receivable (memo)',cnt*((c.ko&&l.ko)?2:1),p.b]);
+      rows.push(['Knockout: derecognise remaining MTM','Unrealised P&L: derivatives','Derivative asset / liability (FVTPL)',null,p.q]);}
+    tb.innerHTML=rows.map(r=>`<tr><td style="white-space:normal">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${r[3]===null?'per upload':fmt(r[3],2)}</td><td>${r[4]}</td></tr>`).join('');
+  }
+  $('#regTbl tbody').innerHTML= S.reg.length? S.reg.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><b>${r[3]}</b></td><td>${r[4]}</td></tr>`).join('') : '<tr><td colspan="5" class="muted">Nothing reported yet.</td></tr>';
+}
+
+/* ---------- pre-deal analytics ---------- */
+function svgLine(series,opts){
+  const W=560,H=230,L=58,R=12,Tp=14,B=30;
+  const all=series.flatMap(s=>s.pts.map(p=>p[1])); let mn=Math.min(...all),mx=Math.max(...all); const pad=(mx-mn)*0.15||0.01; mn-=pad;mx+=pad;
+  const xs=series[0].pts.map(p=>p[0]); const x0=Math.min(...xs),x1=Math.max(...xs);
+  const X=v=>L+(v-x0)/(x1-x0||1)*(W-L-R), Y=v=>Tp+(mx-v)/(mx-mn)*(H-Tp-B);
+  let g='';for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1a2331"/><text x="${L-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#8b96a8">${v.toFixed(opts.dp)}</text>`}
+  xs.forEach(v=>{g+=`<text x="${X(v)}" y="${H-10}" font-size="11" text-anchor="middle" fill="#8b96a8">${v}</text>`});
+  series.forEach(s=>{g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" ${s.dash?'stroke-dasharray="6 4"':''} points="${s.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`;
+    const lp=s.pts[s.pts.length-1]; g+=`<text x="${X(lp[0])-4}" y="${Y(lp[1])-7}" font-size="11.5" text-anchor="end" fill="${s.c}" font-weight="700">${s.name}</text>`});
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;
+}
+function svgBars(labels,vals,opts){
+  const W=560,H=230,L=44,R=10,Tp=12,B=34; const mx=Math.max(...vals,1);
+  const bw=(W-L-R)/vals.length;
+  let g=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="#2a3648"/>`;
+  vals.forEach((v,i)=>{const h=v/mx*(H-Tp-B);const c=opts.color?opts.color(i):'#2196f3';
+    g+=`<rect x="${L+i*bw+1}" y="${H-B-h}" width="${Math.max(1,bw-2)}" height="${h}" fill="${c}" rx="2"><title>${labels[i]}: ${v}</title></rect>`;
+    if(opts.every&&i%opts.every===0||(!opts.every))g+=`<text x="${L+i*bw+bw/2}" y="${H-B+14}" font-size="10.5" text-anchor="middle" fill="#8b96a8">${labels[i]}</text>`;});
+  g+=`<text x="${L-6}" y="${Tp+8}" font-size="11" text-anchor="end" fill="#8b96a8">${opts.ylab||''}</text>`;
+  if(opts.xlab)g+=`<text x="${(W+L)/2}" y="${H-3}" font-size="11" text-anchor="middle" fill="#8b96a8">${opts.xlab}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;
+}
+function simPath(fixings,t,notionals,pip,dir){
+  const leg={acc:0,ko:false}; let pnl=0,dealt=0,need=0,ko=null,settled=0;
+  for(let i=0;i<fixings.length;i++){const r=legCalc(t.strike,leg,fixings[i],notionals[i],t,pip,dir);
+    if(r.skip)break; leg.acc+=r.counted; pnl+=r.pnl; dealt+=r.dealt; need+=notionals[i]; settled++; if(r.ko){leg.ko=true;ko=i+1;break}}
+  return{pnl,dealt,need,ko,settled};
+}
+function runPDA(){
+  const p=P(),t=T(); const spot=num($('#pSpot').value), pts=num($('#pPts').value), vol=num($('#pVol').value)/100;
+  const N=Math.min(20000,Math.max(200,parseInt($('#pN').value,10)||5000)), seed=parseInt($('#pSeed').value,10)||1;
+  const n=t.n, dt=t.freq/12, nots=S.sched.length? S.sched.map(r=>r.notional) : Array(n).fill(t.notional);
+  const F=k=>spot+pts*k*t.freq;
+  // forward chart
+  const fpts=[],spts=[]; for(let k=1;k<=n;k++){fpts.push([k,F(k)]);spts.push([k,t.strike])}
+  $('#fwdChart').innerHTML=svgLine([{name:'Market forward',c:'#8b96a8',pts:fpts},{name:'TARF strike',c:'#2196f3',pts:spts,dash:true}],{dp:p.dp});
+  const enh=fpts.map(x=>S.dir*(x[1]-t.strike)/p.pip); const avg=enh.reduce((a,b)=>a+b,0)/n;
+  $('.js-fwdTxt').innerHTML=`Paid for by the target cap and ${t.lev}x leverage on losing fixings.`;
+  // what-if
+  const shocks=[-0.06,-0.03,0,0.03,0.06,0.10];
+  $('#scnTbl tbody').innerHTML=shocks.map(s=>{const lvl=spot*(1+s);const r=simPath(Array(n).fill(lvl),t,nots,p.pip,S.dir);
+    return `<tr><td>${s>=0?'+':''}${(s*100).toFixed(0)}% → ${lvl.toFixed(p.dp)}</td><td>${r.ko?'Knocks out at fixing '+r.ko:'Runs all '+n+' fixings'}</td><td class="n">${fmt(r.dealt)}</td><td class="n ${cls(r.pnl)}">${sgn(r.pnl)} ${p.q}</td></tr>`}).join('');
+  // Monte Carlo (monthly steps, forward drift)
+  const rnd=mulberry(seed); const gauss=()=>{let u=0,v=0;while(u===0)u=rnd();v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+  const res=[]; const koCount=Array(n+1).fill(0);
+  for(let s=0;s<N;s++){let x=spot;const fx=[];
+    for(let k=1;k<=n;k++){x=x*(F(k)/F(k-1))*Math.exp(-0.5*vol*vol*dt+vol*Math.sqrt(dt)*gauss());fx.push(x)}
+    const r=simPath(fx,t,nots,p.pip,S.dir);res.push(r);koCount[r.ko||0]++;}
+  const pn=res.map(r=>r.pnl).sort((a,b)=>a-b); const q=v=>pn[Math.min(pn.length-1,Math.floor(v*pn.length))];
+  const koP=(N-koCount[0])/N*100, ploss=pn.filter(v=>v<0).length/N*100;
+  const avgDealt=res.reduce((a,r)=>a+r.dealt,0)/N, avgNeed=res.reduce((a,r)=>a+r.need,0)/N;
+  const koMonths=res.filter(r=>r.ko).map(r=>r.ko).sort((a,b)=>a-b); const medKo=koMonths.length?koMonths[Math.floor(koMonths.length/2)]:null;
+  $('#mcKpis').innerHTML=`
+   <div class="kpi"><div class="l">Strike better than forward</div><div class="v gain">${fmt(avg)} pips</div><div class="s">average over ${n} fixings</div></div>
+   <div class="kpi"><div class="l">Chance it ends early (knockout)</div><div class="v">${fmt(koP,0)}%</div><div class="s">${medKo?'typically by fixing '+medKo:'no knockouts'}</div></div>
+   <div class="kpi"><div class="l">Chance client is worse off than market</div><div class="v ${ploss>20?'loss':''}">${fmt(ploss,0)}%</div><div class="s">over the life of the TARF</div></div>
+   <div class="kpi"><div class="l">Bad case (1 in 20)</div><div class="v ${cls(q(0.05))}">${sgn(Math.round(q(0.05)/1000))}k</div><div class="s">${p.q} vs dealing at market · best case ${sgn(Math.round(q(0.99)/1000))}k</div></div>`;
+  $('.js-dealt').textContent='Average notional dealt '+fmt(avgDealt/1e6,2)+'m '+p.b+' against a hedge need of '+fmt(avgNeed/1e6,2)+'m (leverage over-hedging).';
+  // histogram
+  const bins=30, lo=pn[0], hi=pn[pn.length-1], w=(hi-lo)/bins||1, h=Array(bins).fill(0);
+  pn.forEach(v=>h[Math.min(bins-1,Math.floor((v-lo)/w))]++);
+  const labs=h.map((_,i)=>fmt((lo+w*(i+0.5))/1e3)+'k');
+  $('#histChart').innerHTML=svgBars(labs,h,{every:5,ylab:'paths',xlab:'Total P&L vs market ('+p.q+', thousands)',color:i=>(lo+w*(i+0.5))<0?'#e57373':'#4caf7d'});
+  $('#koChart').innerHTML=svgBars([...Array(n).keys()].map(i=>'F'+(i+1)).concat(['none']),koCount.slice(1).concat([koCount[0]]),{ylab:'paths',xlab:'Knockout fixing (none = ran to maturity)',color:i=>i===n?'#5b6678':'#9b7be0'});
+  // costs
+  const mtxt= t.method==='UPLP'? `Upfront from LP: <b>${fmt(t.upfront)} ${p.q}</b> (${fmt(t.spread)} pips below the zero-cost strike ${fr(t.zero)})`
+     : t.method==='FEE'? `Fee from client: <b>${fmt(t.fee)} ${p.b}</b> (trade at zero-cost strike)`
+     : `Strike spread: <b>${fmt(t.spread)} pips</b> per unit dealt; expected ${fmt(avgDealt*t.spread*p.pip)} ${p.q}`;
+  $('#costs').innerHTML=`<table><tbody>
+   <tr><td>Monex margin</td><td>${mtxt}</td></tr>
+   <tr><td>Maximum notional if every fixing loses</td><td>${fmt(nots.reduce((a,b)=>a+b,0)*t.lev)} ${p.b}</td></tr>
+   <tr><td>Risk statement</td><td style="white-space:normal">Better rate in exchange for a capped gain and ${t.lev}x notional on losing fixings. Losses are uncapped and do not count toward the target.</td></tr></tbody></table>`;
+}
+
+/* ---------- fitment ---------- */
+function renderFIT(){
+  const tg=k=>`<span class="tag t${k}">${k}</span>`;
+  const items=[
+   ['1. Trade capture and registration, customer and LP legs',[
+     [tg('D'),'TARF parent deal type and capture screen: strike, target type and value, knockout type, leverage, fixing schedule, running total'],
+     [tg('S'),'Customer forwards in <span class="mod">FXMerchant</span> (P06) and LP mirror forwards in FX interbank; Deal Rate / Cover Rate / Profit Amount already exist on Outright Deal Capture'],
+     [tg('C'),'Margin method (strike spread or fee), fixing source, product leverage range, MiFID II appropriateness and costs & charges flags'],
+     [tg('S'),'Pre-trade limit check through the compliance engine (<span class="mod">LimitsCheck</span>, H04) using leveraged notional']]],
+   ['2. Fixing schedule, accrual and each fixing',[
+     [tg('S'),'Business-day adjusted schedule, value date fixing + 2, rate upload'],
+     [tg('D'),'Fixing batch: gain/loss in pips, running total for customer and LP legs, leverage top-up forward on losing fixings'],
+     [tg('C'),'Choice of target in pips or amount; equal or custom notional schedule']]],
+   ['3. Target monitoring, knockout and early termination',[
+     [tg('D'),'Knockout rule with full / exact / none payout; exact case cancels and rebooks the last fixing at the adjusted rate'],
+     [tg('S'),'Cancellation of remaining forwards on both legs (zero charge override is configuration)'],
+     [tg('D'),'Out-of-sync alert when customer and LP legs knock out on different fixings']]],
+   ['4. Settlement, accounting and confirmations',[
+     [tg('S'),'Per-fixing settlement, nostro postings, MT300 to LP (H13 SWIFT)'],
+     [tg('C'),'TARF term-sheet confirmation and per-fixing settlement advice templates; accounting rules for contingent notional and top-ups'],
+     [tg('S'),'Deliverable (gross) or cash-settled (net) per deal']]],
+   ['5. Position, valuation, risk and reporting',[
+     [tg('S'),'Positions roll up from the linked forwards; limits re-checked after each fixing'],
+     [tg('3P'),'TARF valuation and strike pricing need a path-dependent model: MTM uploaded from the LP or a third-party pricer'],
+     [tg('D'),'Pre-deal scenario and simulation analytics (indicative, extends <span class="mod">predealanalytics</span>, B6)'],
+     [tg('C'),'EMIR Refit as one structured trade per counterparty with parent UTI; lifecycle event codes to confirm with Monex']]]
+  ];
+  $('#fitCards').innerHTML=items.map(it=>`<div class="card fitcard"><h3>${it[0]}</h3><ul>${it[1].map(x=>`<li>${x[0]} ${x[1]}</li>`).join('')}</ul></div>`).join('');
+}
+
+function renderAll(){
+  $$('.js-status').forEach(e=>e.innerHTML=statusBar());
+  renderFO();renderMO();renderTRK();renderBO();renderACC();
+}
+function go(pg){$$('.navi[data-p]').forEach(n=>n.classList.toggle('on',n.dataset.p===pg));$$('.page').forEach(x=>x.classList.toggle('on',x.id==='pg-'+pg));
+  if(pg==='pda'&&!$('#mcKpis').innerHTML)runPDA(); window.scrollTo(0,0)}
+function pairDefaults(){
+  const p=P(); $('#tgtType').value='PIPS'; $('#target').value=String(Math.round(0.092*p.spot/p.pip/50)*50);
+  $('#pSpot').value=p.spot.toFixed(p.dp); $('#pPts').value=p.pts.toFixed(p.dp);
+}
+
+/* ---------- init & wiring ---------- */
+function init(){
+  S=fresh();
+  $('#pair').innerHTML=Object.keys(PAIRS).map(k=>`<option>${k}</option>`).join('');
+  $('#pair').value=S.pair;
+  $('#target').value='1000'; requestQuotes(true);
+  $('#pSpot').value=P().spot.toFixed(P().dp); $('#pPts').value=P().pts.toFixed(P().dp);
+  $('#mcKpis').innerHTML='';
+  genSchedule(true); renderFIT(); renderAll();
+}
+$$('.navi[data-p]').forEach(n=>n.onclick=()=>go(n.dataset.p));
+$('#dirTog').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.dir=+b.dataset.d;pairDefaults();requestQuotes(true);genSchedule(true)};
+$('#pair').onchange=()=>{S.pair=$('#pair').value;pairDefaults();requestQuotes(true);$('#mcKpis').innerHTML='';genSchedule(true)};
+$('#bRfq').onclick=()=>requestQuotes(false);
+$('#spread').addEventListener('change',()=>{$('#upfront').value=''});
+['#strike','#lev','#target','#tgtType','#koType','#mMethod','#spread','#upfront','#fee','#settle','#notional','#lp','#cust'].forEach(id=>$(id).addEventListener('change',()=>{
+  if(id==='#notional'){$('#notional').value=fmt(num($('#notional').value));if(T().schedType==='EQ')S.sched.forEach(r=>r.notional=T().notional)}
+  if(id==='#fee')$('#fee').value=fmt(num($('#fee').value));
+  S.limit=null;renderAll()}));
+['#nfix','#freq','#firstFix','#schedType'].forEach(id=>$(id).addEventListener('change',()=>{
+  if(id==='#schedType'&&$('#schedType').value==='CU'&&$('#tgtType').value==='PIPS'){const p=P();const amt=num($('#target').value)*p.pip*num($('#notional').value);
+    $('#tgtType').value='AMT';$('#target').value=fmt(amt);toast('Custom notionals: target switched to an amount of '+fmt(amt)+' '+p.q+' (was pips)')}
+  S.limit=null;genSchedule(true)}));
+['#approp','#kid'].forEach(id=>$(id).addEventListener('change',()=>{S.limit=null;renderAll()}));
+['#cLimit','#addon','#mtm','#maxLev'].forEach(id=>$(id).addEventListener('change',()=>{ if(id==='#cLimit')$('#cLimit').value=fmt(num($('#cLimit').value)); if(S.limit)limitCheck(true); else renderAll()}));
+$('#bGen').onclick=()=>genSchedule(false);
+$('#bLim').onclick=()=>limitCheck(false);
+$('#bLim2').onclick=()=>limitCheck(false);
+$('#bPda').onclick=()=>{go('pda');runPDA()};
+$('#bRun').onclick=runPDA;
+$('#bSave').onclick=save; $('#bAuth').onclick=authorise;
+$('#bSlip').onclick=()=>toast('Deal slip: '+(S.ref||'unsaved deal')+' · parent + '+S.sched.length+' linked forwards (PDF via Jasper template)');
+$('#bClear').onclick=()=>{location.reload()};
+$('#bNext').onclick=()=>{if(runFixing())renderAll()};
+$('#bAll').onclick=runAll; $('#bReset').onclick=resetFix;
+$('#tgtType').addEventListener('change',()=>{const p=P(),n=num($('#notional').value),v=num($('#target').value);
+  if($('#tgtType').value==='AMT'){$('#target').value=fmt(v*p.pip*n)} else {$('#target').value=String(Math.round(v/(p.pip*n)))}
+  renderAll()});
+['#lev','#target','#tgtType','#koType','#nfix','#freq','#notional'].forEach(id=>$(id).addEventListener('change',()=>{ if(S.status==='DRAFT'){requestQuotes(true);toast('Terms changed: LP quotes refreshed')} }));
+$$('[data-scn]').forEach(b=>b.onclick=()=>loadScn(b.dataset.scn));
+$('#boEvt').onchange=renderBO; $('#accEvt').onchange=renderACC;
+$('#bMatch').onclick=()=>{const k=$('#boEvt').value==='inc'?'inc':'f'+$('#boEvt').value;S.matched[k]=true;renderBO();toast('Confirmations matched (customer + LP)')};
+$('#bRel').onclick=()=>{const k=$('#boEvt').value==='inc'?'inc':'f'+$('#boEvt').value;if(!S.matched[k]){toast('Match confirmations before releasing settlement');return}S.released[k]=true;renderBO();toast('Settlement released to payments')};
+$('#sideTog').onclick=()=>{const b=document.body; if(b.classList.contains('hide')){b.classList.remove('hide')} else if(b.classList.contains('mini')){b.classList.remove('mini');b.classList.add('hide')} else {b.classList.add('mini')}};
+$('#sideTog2').onclick=()=>document.body.classList.toggle('mini');
+$('#showTags').onchange=e=>document.body.classList.toggle('notags',!e.target.checked);
+init();
+</script>
+</body>
+</html>
