@@ -3,18 +3,18 @@ title: "Same Caffeine, Different Brew: Why Global Repo Markets Look Nothing Alik
 date: "2026-12-30"
 category: "Market Views"
 author: "Rohit Curiosity"
-readTime: "7 min read"
+readTime: "10 min read"
 featured: false
 coverImage: "/images/img_1798655926917_coffee.png"
 tags: ["Capital Markets", "Repo", "Treasury Infrastructure", "Clearing"]
 excerpt: "Every repo market delivers the same economic molecule—short-term secured liquidity—yet India, Europe, and the US package, clear, and regulate it very differently."
 ---
 
-Walk into a café in New York, Milan, and Bengaluru, and you will be handed three very different cups—a tall drip black coffee, a quick shot of espresso at the bar, and a frothy steel tumbler of filter *kaapi*. The rituals, vessels, and recipes look nothing alike. Yet biologically, every single one delivers the exact same molecule: caffeine, doing the exact same job of keeping you alert.
+Walk into a café in New York, Milan, and Bengaluru, and you will be handed three very different cups—a tall drip black coffee, a quick shot of espresso at the bar, and a frothy steel tumbler of filter *kaapi*. The rituals, vessels, and recipes look nothing alike. Yet every one delivers the same molecule, caffeine, doing the same job of keeping you alert.
 
 Global repo markets work the same way. Strip away the acronyms, and every repurchase agreement delivers the same economic “caffeine”—short-term secured liquidity backed by collateral. Yet the moment you actually trade, clear, or build treasury systems across geographies, you realize the packaging is wildly different. India runs largely through centralized CCP rails like TREPS and CROMS. Europe mixes heavy CCP clearing between dealers with bilateral trades to clients, shaped around liquidity management and collateral scarcity. The US operates across a distinct split of tri-party, centrally cleared, and massive bilateral OTC markets.
 
-The differences matter more than ever right now. The US SEC’s Treasury clearing mandate takes effect for eligible cash trades on December 31, 2026, with repo to follow on June 30, 2027. India’s sovereign repo market has run largely on central clearing for two decades.
+The differences matter more than ever right now. The US SEC’s Treasury clearing mandate came into force for eligible cash trades on December 31, 2026, and repo follows on June 30, 2027. India’s sovereign repo market has run largely on central clearing for two decades.
 
 None of this happened by accident. Each market’s brew is a direct product of its regulatory scars, legal plumbing, and balance-sheet constraints—and assuming *a repo is just a repo* is the fastest way for a treasury desk or technology rollout to stumble across borders.
 
@@ -55,7 +55,7 @@ Both platforms run on Clearcorp/CCIL rails and settle sovereign debt with CCIL a
 
 **Why keep both markets?** Because a cash-rich mutual fund simply wants safe, frictionless overnight yield without managing individual bond deliveries—that is **TREPS**. A bank or primary dealer covering a specific bond short or managing its Statutory Liquidity Ratio (SLR) inventory needs control over the exact security—that is **CROMS**. One venue optimizes cash parking; the other optimizes bond mobility.
 
-> **Historical Side Note — A Brief Detour: How the 1992 Harshad Mehta Scam Led to India’s Cleared Repo Market**
+> **A Detour: How the 1992 Harshad Mehta Scam Led to India’s Cleared Repo Market**
 >
 > The US had a clearing house for government securities as early as 1986, and it began netting repos in 1995. Yet much of the US repo market stayed outside it. India started later but made central clearing the norm for sovereign repo. Why? Much of the answer traces back to the **1992 Harshad Mehta securities scam**.
 >
@@ -70,7 +70,7 @@ Both platforms run on Clearcorp/CCIL rails and settle sovereign debt with CCIL a
 
 ### Why Global Regulation Is Converging on Clearing
 
-Today, US regulators are arriving at a conclusion India acted on in the early 2000s, but for newer reasons: **controlling hidden leverage and freeing up bank balance sheets**. Most visibly, the US SEC’s Treasury clearing mandate takes effect on December 31, 2026 for eligible cash trades and June 30, 2027 for eligible repo trades.
+Today, US regulators are arriving at a conclusion India acted on in the early 2000s, but for newer reasons: **controlling hidden leverage and freeing up bank balance sheets**. The SEC’s Treasury clearing mandate is the most visible sign: cash trades first, then repo from June 30, 2027.
 
 For a bank treasury desk, moving trades into a Qualifying Central Counterparty (QCCP) offers three potential wins:
 
@@ -88,13 +88,11 @@ ARCL stepped into the spotlight on **December 7, 2026**, when the RBI granted it
 
 Rather than fighting CCIL head-on, ARCL competes primarily with fragmented **bilateral OTC corporate bond repo**, while giving cash lenders a slightly higher-yielding alternative to TREPS or money-market paper in exchange for corporate credit collateral.
 
-> **A Former Buy-Side Manager’s Reality Check**
+> **My Buy-Side Reality Check**
 >
 > Central clearing solves counterparty risk and capital weight—**not secondary-market credit illiquidity.** Until trading deepens below AAA-rated paper, ARCL will be a solid step forward for top-tier corporate bonds rather than an instant cure for India’s broader corporate debt liquidity gap.
 
-![Same electricity, different adaptors ...](/images/img_1798655986759_power_socket.png)
-
-## The Practitioner Takeaway
+### The Practitioner Takeaway
 
 From a system and solution-design perspective, the real lesson is simple: **the same financial product rarely behaves the same way across local markets.** Repo delivers the exact same economic outcome everywhere, yet your “caffeine hit” looks and works very differently in India—where centralized utilities like TREPS, CROMS, and ARCL standardize clearing and settlement—than it does in Europe, where cleared dealer trades sit alongside negotiated bilateral ones.
 
@@ -119,5 +117,6 @@ For solution experts and architects building or implementing treasury platforms 
 - [ICMA European Repo Market Survey No. 50 (March 2026)](https://www.icmagroup.org/assets/documents/Regulatory/Repo/Surveys/ICMA-European-Repo-Market-Survey-number-50-conducted-December-2025-published-March-2026-260326.pdf): EU and UK clearing shares
 - [Federal Reserve Bank of New York, history of the Government Securities Clearing Corporation](https://www.newyorkfed.org/medialibrary/media/research/epr/2017/epr_2017_gscc_ingber.pdf): US clearing since 1986
 - [SEC order on repo netting (November 1995)](https://govinfo.gov/content/pkg/FR-1995-11-30/pdf/95-29258.pdf)
+- [Basel Committee, Capital requirements for bank exposures to central counterparties (April 2014)](https://www.bis.org/publ/bcbs282.pdf): 2% risk weight for QCCP trade exposures
 - [SEC Treasury clearing compliance dates (March 2025)](https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm)
 - [Business Standard on ARCL’s QCCP status (December 2026)](https://www.business-standard.com/finance/news/rbi-grants-qccp-status-to-amc-repo-clearing-to-boost-corporate-bond-market-126120801491_1.html)
